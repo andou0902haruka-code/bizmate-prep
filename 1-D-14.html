@@ -14,6 +14,7 @@
   --src-note:#b8352a;--src-note-soft:#fbefed;--on-note:#fff;
   --src-theme:#6a45bd;--src-theme-soft:#f3eefb;--on-theme:#fff;
   --src-review:#1d7470;--src-review-soft:#e6f3f2;--on-review:#fff;
+  --src-see:#1d66a8;--on-see:#fff;--src-fix:#a65400;--on-fix:#fff;
   --focus:#e08a00;--bar-h:56px;
 }
 @media (prefers-color-scheme:dark){:root{
@@ -23,6 +24,7 @@
   --src-note:#f0897f;--src-note-soft:#33201f;--on-note:#1a0f0e;
   --src-theme:#b8a0f3;--src-theme-soft:#29233c;--on-theme:#150f24;
   --src-review:#6cc9c2;--src-review-soft:#183130;--on-review:#0c1a19;
+  --src-see:#72b4ec;--on-see:#0f1720;--src-fix:#f0a35a;--on-fix:#1f1206;
   --focus:#ffb547;
 }}
 *{box-sizing:border-box}
@@ -128,7 +130,7 @@ h2 .tag{font-size:.8125rem}
 .tbl th,.tbl td{border-bottom:1px solid var(--line-soft);padding:8px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .tbl th{color:var(--sub);font-weight:600;font-size:.875em}
 
-/* 今回覚えたい表現: 出どころで色分け（ノート＝赤ペンの赤／テーマ＝紫）＋タグの文字 */
+/* 今回覚えたい表現: 出どころで色分け（ノート・下書き＝赤ペンの赤／テーマ＝紫／SEE＝青／直し＝オレンジ）＋タグの文字 */
 .legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:.875em;color:var(--sub);margin:0 0 12px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
@@ -143,6 +145,10 @@ h2 .tag{font-size:.8125rem}
 .ph.src-theme{border-left-color:var(--src-theme)}
 .ph.src-note .tag{background:var(--src-note);color:var(--on-note)}
 .ph.src-theme .tag{background:var(--src-theme);color:var(--on-theme)}
+.ph.src-see{border-left-color:var(--src-see)}
+.ph.src-fix{border-left-color:var(--src-fix)}
+.ph.src-see .tag{background:var(--src-see);color:var(--on-see)}
+.ph.src-fix .tag{background:var(--src-fix);color:var(--on-fix)}
 .ph-head{display:flex;align-items:flex-start;gap:10px;margin:0 0 8px}
 .ph-head .tag{margin-top:5px}
 .ph-head .ja{flex:1;min-width:0;font-weight:700;font-size:1.125em;line-height:1.6;padding-top:1px;overflow-wrap:anywhere}
@@ -167,6 +173,21 @@ h2 .tag{font-size:.8125rem}
 .rv-head .ja{flex:1;min-width:0;font-weight:700;font-size:1.125em;line-height:1.6;padding-top:1px;overflow-wrap:anywhere}
 .rv .ph-sub{margin-top:10px}
 
+/* 英語表現ノート（表現メモ）へ移動（D.move のときだけ・/bizmate-prep-draft） */
+.en-col{display:grid;gap:6px;min-width:0}
+.mv,.vmv{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:40px;max-width:100%;padding:4px 12px;border:1px dashed var(--line);border-radius:8px;background:none;color:var(--sub);font-size:.8125em;font-weight:600;line-height:1.4;text-align:left;cursor:pointer}
+.mv:hover,.vmv:hover{border-color:var(--accent);color:var(--accent-ink)}
+.mv[aria-pressed="true"],.vmv[aria-pressed="true"]{border-style:solid;border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.voc .vmv{margin-top:6px}
+/* ACTのあとの質問（D.qa があるときだけ・/bizmate-prep-draft）: 講師の質問（英語は常に表示）＋答えの例（ACTと同じ日英ペア） */
+.qa .q-ja{color:var(--sub);font-size:.9375em;margin:-6px 0 8px}
+.qa .qa-q{margin:0 0 14px}
+.qa .a-head{margin:6px 0 10px}
+.qa .a-head .lb{flex:1;font-size:.875em;font-weight:700;color:var(--sub)}
+.ph-sub .ex-ja{font-size:.96875em;line-height:1.75;color:var(--sub);overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);z-index:30;width:max-content;max-width:calc(100% - 32px);padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:.875em;line-height:1.6;box-shadow:0 4px 16px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
 /* メモ */
 .memo{margin:0;padding-left:1.4em}
 .memo li{margin:0 0 10px;line-height:1.8}
@@ -185,6 +206,50 @@ h2 .tag{font-size:.8125rem}
 <nav class="lnav" aria-label="レッスン切り替え"><label for="lsel">レッスン</label><select id="lsel" onchange="location.href=this.value"><option value="1-D-07_予習.html">1-E-19（最新） — 上司にキャリアの計画を話すとき、将来の計画 → 不安なこと → やる気 の順に話す</option><option value="1-E-18.html">1-E-18 — 上司に目標を伝えるとき、目標 → 行動計画（3ステップ）→ やり遂げる約束 の順に話す</option><option value="1-E-17.html">1-E-17 — 目標設定の面談で、次の目標 → 今の状況 → 来年の挑戦 の順にこれからの挑戦を話す</option><option value="1-E-16.html">1-E-16 — 新しい上司に、得意なこと → その例 → まだ伸ばしたいこと の順で自分のスキルを話す</option><option value="1-E-15.html">1-E-15 — S1 Hiro の見た目・性格・居場所 ／ S2 Amy の見た目・性格</option><option value="1-E-14.html">1-E-14 — 研究室の人の性格を、出てこない英単語の代わりに説明して、相手に教えてもらう</option><option value="1-E-13.html">1-E-13 — 研究室の人を、特徴をまとめて1人1文で説明する</option><option value="1-E-12.html">1-E-12 — 研究室の人の性格を、第一印象 → 実際の性格の順で説明する</option><option value="1-E-11.html">1-E-11 — 研究室の仲間と先生の見た目・服装・居場所を説明する</option><option value="1-E-10.html">1-E-10 — S1 うわさ＋感想 ／ S2 ニュース＋わからないこと＋期待・心配</option><option value="1-E-09.html">1-E-09 — ニュースを伝え、まだわからない点と期待を話す</option><option value="1-E-08.html">1-E-08 — 聞いたうわさについて、賛成・反対とその理由を話す</option><option value="1-E-07.html">1-E-07 — 最近読んだニュースを仲間に伝え、感想を話す</option><option value="1-E-06.html">1-E-06 — 研究室に入りたい学生が多いといううわさを仲間に伝え、気持ちを話す</option><option value="1-E-05.html">1-E-05 — S1 データ＋改善点＋提案 ／ S2 原因＋提案＋効果 × 会社ver・大学ver</option><option value="1-E-04.html">1-E-04 — 研究室の仲間に、データ分析の勉強会を提案して、その効果を説明する</option><option value="1-E-03.html">1-E-03 — 研究室の仲間に、集めた川のデータを共有しようと提案する</option><option value="1-E-02.html">1-E-02 — 卒業研究のデータ（川の魚2種と流速）を数字で説明する</option><option value="1-E-01.html">1-E-01 — 大学の授業の移動（離れた建物・冬の雪）を改善点として話す</option><option value="1-D-20.html">1-D-20 — Situation 1（決まり＋助言）／Situation 2（ほめる＋励ます）× 研究ver</option><option value="1-D-19.html">1-D-19 — テストでいい点が取れずに落ち込んでいる友だちを励ます</option><option value="1-D-18.html">1-D-18 — 研究室の仲間の発表を、先生がほめていたと伝えてほめる</option><option value="1-D-17.html">1-D-17 — 研究テーマが決まらない後輩に、先生に相談するよう助言する</option><option value="1-D-16.html">1-D-16 — 研究室の暗黙のルール（発表前の決まり）を後輩に説明する</option><option value="1-D-15.html">1-D-15 — Situation 1（問題＋相談）／Situation 2（ストレス＋やる気）× 研究ver</option><option value="1-D-14.html" selected>1-D-14 — 卒業研究で何がやる気になるかを話す</option><option value="1-D-13.html">1-D-13 — 留学準備（英語の試験）と卒論のストレスについて話す</option><option value="1-D-12.html">1-D-12 — 研究のデータ分析について先輩にアドバイスを求める</option><option value="1-D-11.html">1-D-11 — 英語の勉強と大学の研究の両立</option><option value="1-D-10.html">1-D-10 — Situation 1（市場＋製品）／Situation 2（競合＋ブランドイメージ）× 大学ver・任天堂ver</option><option value="1-D-09.html">1-D-09 — パターン1 任天堂／パターン2 北大というブランド</option><option value="1-D-08.html">1-D-08 — 自分の大学の競合（ほかの大学）について話す</option><option value="1-D-07.html">1-D-07 — 自分の大学の教育（サービス）を紹介する</option><option value="1-D-06.html">1-D-06 — パターン1 大学入試市場／パターン2 映画市場／パターン3 高等教育市場（ノート）</option></select><a href="1-D-07_予習.html">最新のレッスンへ</a></nav>
 <div class="wrap" id="app"></div>
 <script>
+/* INBOX:JS:BEGIN */
+/* 未清書メモの受け箱（表現メモ・英単語ノート共通）。正本は .claude/skills_assets/auto-polish/inbox.js → inject.py で配る。
+   setPending() のたびに PendingInbox.push(名前, 一覧) を呼ぶと、この端末の未清書メモを丸ごと
+   reviewLists/{合言葉}__<名前> の dev_<端末ID> に書く（端末ごとに別の欄なので、iPhoneとPCで消し合わない）。
+   Mac の週1回の自動清書（weekly_polish.py）がこれを読み、清書ずみのものは次に開いたとき各端末の一覧から消える。
+   合言葉が無い端末・fetch が無い環境（テストのvm）では何もしない。送れなかったときは次に開いたとき送り直す。 */
+(function (G) {
+  if (G.PendingInbox) return;
+  var KEY = 'AIzaSyASWojYpZ3KJBYG9V30Y4BmplUFORYOelw';
+  var BASE = 'https://firestore.googleapis.com/v1/projects/ai-english-review/databases/(default)/documents/reviewLists/';
+  var timers = {};
+  function ls(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {}
+    return null;
+  }
+  function sid() { var v = ls('aien_sync_id'); return (v && v !== '__none__') ? v : null; }
+  function dev() {
+    var v = ls('aien_dev_id');
+    if (!v) { v = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); ls('aien_dev_id', v); }
+    return v;
+  }
+  function push(name, list) {
+    if (typeof fetch !== 'function') return;
+    var id = sid();
+    if (!id) return;
+    var json = JSON.stringify(list || []);
+    var sentKey = 'inbox_sent_' + name, mark = id + '|' + json;
+    if (ls(sentKey) === mark) return;   /* 送った中身と同じなら送らない */
+    clearTimeout(timers[name]);
+    timers[name] = setTimeout(function () {
+      var d = dev(), f = 'dev_' + d, a = 'at_' + d, body = { fields: {} };
+      body.fields[f] = { stringValue: json };
+      body.fields[a] = { timestampValue: new Date().toISOString() };
+      fetch(BASE + encodeURIComponent(id + '__' + name) + '?updateMask.fieldPaths=' + f
+        + '&updateMask.fieldPaths=' + a + '&key=' + KEY, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+      }).then(function (r) { if (r.ok) ls(sentKey, mark); }).catch(function () {});
+    }, 800);
+  }
+  G.PendingInbox = { push: push };
+})(typeof window !== 'undefined' ? window : this);
+/* INBOX:JS:END */
+</script>
+<script>
 const D = {"title": "Lesson 14 予習 — Talking About Motivation", "lesson": "Bizmates Level 1-D Lesson 14", "theme": "卒業研究で何がやる気になるかを話す", "date": "2026-11-03", "see_lead": "When you discuss what motivates you at work, try speaking in the following order.", "see": [{"heading": "Talking about your source of motivation", "speaker": "Shige", "en": "As a customer service representative, **I feel motivated when** I solve problems with our customers."}, {"heading": "Sharing an experience", "speaker": "Shige", "en": "**The other day**, I helped a confused customer use one of our products. He complained that it wasn't working."}, {"speaker": "Shige", "en": "So I explained how to use the product properly, one step at a time. He was really happy and thanked me for it."}, {"heading": "Wrapping up", "speaker": "Shige", "en": "I get a lot of satisfaction from that."}], "try": {"lead": "Imagine you are the people below. Talk about their sources of motivation. 下の人になったつもりで、やる気の源を話す（ノートの TRY に書いた答え）。", "vocab_lead": "Here are some things that motivate people at work.", "vocab": [{"en": "Get a raise", "ja": "昇給する"}, {"en": "Achieve goals", "ja": "目標を達成する"}, {"en": "Get promoted", "ja": "昇進する"}, {"en": "Get recognition", "ja": "周りから認められる"}, {"en": "Learn new things", "ja": "スキル・知識を身につける"}, {"en": "Work with talented people", "ja": "優秀な人と仕事をする"}], "example": {"name": "Bettina", "role": "Consultant", "info": [["Source of motivation", "Help clients achieve financial goals"], ["Experience", "Client company achieved 30% growth"]], "en": "I feel motivated when my clients achieve their financial goals. Last year, one of our client companies achieved 30% growth. They thanked my team and we celebrated together. I get a lot of satisfaction from that."}, "items": [{"no": "1", "name": "Daniel", "role": "Software engineer", "info": [["Source of motivation", "Fix software bugs in company system"], ["Experience", "Reduced system crashes by 40%"]], "lines": [{"ja": "会社のシステムのバグを直せると、やる気が出ます。", "en": "**I feel motivated when** I can fix software bugs in company system."}, {"ja": "去年は、システムの停止を40%減らしました。", "en": "Last year, I reduced system crashes by 40%."}, {"ja": "おかげで同僚たちは、ストレスを感じずにシステムを使えるようになりました。", "en": "This helped my colleagues use the system **with less stress**."}]}, {"no": "2", "name": "Nicole", "role": "Purchasing agent", "info": [["Source of motivation", "Negotiate discounts with vendors"], ["Experience", "Got 20% discount on the last purchase"]], "lines": [{"ja": "取引先と値引きの交渉ができると、やる気が出ます。", "en": "**I feel motivated when** I can negotiate discounts with vendors."}, {"ja": "取引先の1社と交渉しました。", "en": "We negotiated with one of our vendors."}, {"ja": "合意を得るのは大変でしたが、最終的になんとか20%の値引きをしてもらえました。", "en": "It was hard to **reach an agreement**, but in the end, **I managed to** get a 20% discount."}]}]}, "talks": [{"name": "卒業研究のやる気", "scene": "教材「新しいマネージャーとの打ち合わせで、仕事で何がやる気になるかを聞かれる」→ 自分版「**ゼミの先生との面談で、研究で何がやる気になるかを聞かれて話す**」", "sections": [{"heading": "Talking about your source of motivation", "lines": [{"ja": "学生として、研究が進むとやる気が出ます。", "en": "As a student, **I feel motivated when** I make progress on my research."}]}, {"heading": "Sharing an experience", "lines": [{"ja": "先日、川で研究のためのデータを集め終えました。", "en": "**The other day**, I finished collecting data for my research at the river."}, {"ja": "たくさんの魚のデータが必要だったので、かなりの数を捕まえなければなりませんでした。", "en": "I needed data on a lot of fish, so I had to catch quite a few of them."}, {"ja": "分析を始められるだけの数がようやく捕まったときは、本当にうれしかったです。", "en": "I was really happy when I finally caught enough to start to analyze."}]}, {"heading": "Wrapping up", "lines": [{"ja": "そういう瞬間に、大きな満足感を得ます。", "en": "I **get a lot of satisfaction from** moments like that."}]}]}], "phrases": [{"tag": "ノート", "ja": "〜するとやる気が出る", "en": "**I feel motivated when** ~.", "note": "SEE の型。when のあとは主語＋動詞。ACT と TRY の1文目はすべてこの型です。", "ex": "I feel motivated when I make progress on my research."}, {"tag": "ノート", "ja": "先日、〜", "en": "**The other day**, ~.", "note": "SEE の型。数日前の出来事を話し始める合図で、後ろは過去形にする。", "ex": "The other day, I finished collecting data for my research."}, {"tag": "ノート", "ja": "〜から大きな満足感を得る", "en": "I **get a lot of satisfaction from** ~.", "note": "Wrapping up の締め。from のあとに満足の元（moments like that・helping people など）を置く。", "ex": "I get a lot of satisfaction from moments like that."}, {"tag": "ノート", "ja": "ストレスを感じず〜する", "en": "~ **with less stress**", "note": "動作の文のあとに付ける。help A do（Aが〜するのを助ける）と組むと、成果を言える（TRY 1）。", "ex": "This helped my colleagues use the system with less stress."}, {"tag": "ノート", "ja": "合意を得る、話をまとめる", "en": "**reach an agreement**", "note": "reach＝たどり着く。話し合いの末に合意に達する感じ。come to an agreement とも言う。", "ex": "It was hard to reach an agreement."}, {"tag": "ノート", "ja": "なんとか〜できた", "en": "**I managed to** ~.", "note": "could より「大変だったけどできた」感じが出る。to のあとは動詞の原形（TRY 2）。", "ex": "In the end, I managed to get a 20% discount."}, {"tag": "ノート", "ja": "昇給する", "en": "**get a raise**", "note": "raise は名詞で「昇給」（アメリカ英語。イギリス英語では pay rise）。", "ex": "She got a raise last month."}, {"tag": "ノート", "ja": "目標を達成する", "en": "**achieve** my **goals**", "note": "goal は数えられるので、my goals／a goal のように所有格や冠詞を付けて使う。", "ex": "I want to achieve my goals this year."}, {"tag": "ノート", "ja": "昇進する", "en": "**get promoted**", "note": "昇進先は to で示す（get promoted to manager）。be promoted より会話的。", "ex": "He got promoted to manager."}, {"tag": "ノート", "ja": "周りから認められる", "en": "**get recognition** for ~", "note": "for のあとに認められたもの（仕事・作品）を置く。", "ex": "I want to get recognition for my work."}, {"tag": "ノート", "ja": "スキル・知識を身につける", "en": "**learn new things**", "note": "スキルにも知識にも使える広い言い方。enjoy learning new things のように ~ing でもよく使う。", "ex": "I enjoy learning new things at university."}, {"tag": "ノート", "ja": "優秀な人と仕事をする", "en": "**work with talented people**", "note": "talented＝才能のある。映画業界を目指す話にそのまま使える。", "ex": "I want to work with talented people in the film industry."}, {"tag": "テーマ", "ja": "それが私の原動力です", "en": "That's what **keeps me going**.", "note": "keep A going＝Aを動かし続ける。Wrapping up のあとに足すと、やる気の話をきれいに締められる。", "ex": "My dream of studying abroad is what keeps me going."}, {"tag": "テーマ", "ja": "本当に達成感があります", "en": "It gives me a real **sense of accomplishment**.", "note": "sense of accomplishment＝達成感。satisfaction より「やり遂げた」感じが強い。", "ex": "Finishing a short animation gives me a real sense of accomplishment."}, {"tag": "テーマ", "ja": "それで苦労がすべて報われます", "en": "It makes all the hard work **worth it**.", "note": "worth it＝やる価値がある。大変だった経験（魚をたくさん捕まえた話など）のあとに続けると自然。", "ex": "Seeing the audience smile makes all the hard work worth it."}, {"tag": "テーマ", "ja": "アニメーション作りに情熱を持っています", "en": "I'm **passionate about** making animation.", "note": "be passionate about A＝Aに情熱を持っている。about のあとは名詞か ~ing。", "ex": "She is passionate about environmental issues."}, {"tag": "テーマ", "ja": "自分の作品が形になっていくのを見るのが大好きです", "en": "I love seeing my work **come to life**.", "note": "come to life＝命が吹き込まれる・生き生きと動き出す。see A do で「Aが〜するのを見る」。アニメーター志望の話にぴったり。", "ex": "I always get excited when I see my drawings come to life."}], "review": {"from": "1-D-13", "lead": "前回の授業で習った表現。ノート左下の［復習］から。日本語を見て英語を言ってみる → タップで確認。", "items": [{"ja": "合格ライン", "en": "**cut-off score**", "ex": "The cut-off score for the program is 76.", "note": "合格に必要な最低点。cutoff と1語でも書く。"}, {"ja": "今週は3回残業した", "en": "I worked three times **beyond working time** this week.", "note": "もっと短く自然に言うなら work overtime（残業する）を使って I worked overtime three times this week."}, {"ja": "仕事が多すぎてヤバい！", "en": "I'm **bombarded with tasks**.", "ex": "I'm bombarded with tasks this week.", "note": "bombard＝爆撃する。task は数えられるので tasks と複数に（ノートは task）。I'm swamped with work. も同じ意味。"}]}, "notes": ["SEE の型（I feel motivated when ~／The other day, ~）を ACT と TRY の両方で使えています。ACT の「やる気の源 → 経験 → 締め」の順も SEE どおりです。", "綴りを直して載せました: rivier → river、finlly → finally（ACT）、ngotated → negotiated（TRY 2）。", "ACT の enough to start to analyze: analyze は「〜を分析する」で目的語が要るので、enough to start analyzing them（または enough to start my analysis）が自然です。", "TRY 1 の in company system: system は数えられるので in our company's system（または in the company system）とします。", "TRY 2 には締めの一文がありません。例（Bettina）のように最後に I get a lot of satisfaction from that. を足すと、SEE と同じ3段になります。", "ACT は約67語（話すと30秒ほど）で短めです。締めのあとに That's what keeps me going. などテーマの表現を1つ足すと伸ばせます。最後に That's all about my motivation. と締めると、評価基準「自分で話を切り上げる」に合います。", "ノート右下の［かなりの］は英語が書かれていなかったので取り込んでいません（ACT の quite a few＝かなりの数の、のことなら表現メモに足せます）。", "見出しはノートの Your source of motivation を SEE の Talking about your source of motivation に合わせました。［復習］は前回の資料番号がノートに無いので 1-D-13 としています。"], "audio": {"cut-off score": "audio_1-D-14_予習/6a1bd62e12aa.mp3", "I worked three times beyond working time this week.": "audio_1-D-14_予習/98f694d0b5f3.mp3", "I'm bombarded with tasks.": "audio_1-D-14_予習/0047e8cde12b.mp3", "As a customer service representative, I feel motivated when I solve problems with our customers.": "audio_1-D-14_予習/1c63bd1bdacf.mp3", "The other day, I helped a confused customer use one of our products. He complained that it wasn't working.": "audio_1-D-14_予習/bc5a1b1f3623.mp3", "So I explained how to use the product properly, one step at a time. He was really happy and thanked me for it.": "audio_1-D-14_予習/b690fb280388.mp3", "I get a lot of satisfaction from that.": "audio_1-D-14_予習/11fcef1ce600.mp3", "I feel motivated when ~.": "audio_1-D-14_予習/30c0a8aea91c.mp3", "The other day, ~.": "audio_1-D-14_予習/a1c7f5084ccf.mp3", "I get a lot of satisfaction from ~.": "audio_1-D-14_予習/3351f8f1d337.mp3", "~ with less stress": "audio_1-D-14_予習/235319a7ae71.mp3", "reach an agreement": "audio_1-D-14_予習/144b67a9274f.mp3", "I managed to ~.": "audio_1-D-14_予習/953696418704.mp3", "get a raise": "audio_1-D-14_予習/45b2e80b06cb.mp3", "achieve my goals": "audio_1-D-14_予習/fca1511093ea.mp3", "get promoted": "audio_1-D-14_予習/dc45576455f4.mp3", "get recognition for ~": "audio_1-D-14_予習/02b09e79439d.mp3", "learn new things": "audio_1-D-14_予習/8dae58ad3d27.mp3", "work with talented people": "audio_1-D-14_予習/8f8a3f9889c9.mp3", "That's what keeps me going.": "audio_1-D-14_予習/f49487c8b08e.mp3", "It gives me a real sense of accomplishment.": "audio_1-D-14_予習/926e294bb99f.mp3", "It makes all the hard work worth it.": "audio_1-D-14_予習/6030a0a81fff.mp3", "I'm passionate about making animation.": "audio_1-D-14_予習/9a81ad83b510.mp3", "I love seeing my work come to life.": "audio_1-D-14_予習/3898a21bb114.mp3", "Get a raise": "audio_1-D-14_予習/ff4c4f8467ca.mp3", "Achieve goals": "audio_1-D-14_予習/05d8b79faa29.mp3", "Get promoted": "audio_1-D-14_予習/03f49cbafa78.mp3", "Get recognition": "audio_1-D-14_予習/61d66fb77016.mp3", "Learn new things": "audio_1-D-14_予習/e29b25083b5e.mp3", "Work with talented people": "audio_1-D-14_予習/341502ba322a.mp3", "I feel motivated when my clients achieve their financial goals. Last year, one of our client companies achieved 30% growth. They thanked my team and we celebrated together. I get a lot of satisfaction from that.": "audio_1-D-14_予習/37352135f896.mp3", "I feel motivated when I can fix software bugs in company system. Last year, I reduced system crashes by 40%. This helped my colleagues use the system with less stress.": "audio_1-D-14_予習/f46576c044e2.mp3", "I feel motivated when I can negotiate discounts with vendors. We negotiated with one of our vendors. It was hard to reach an agreement, but in the end, I managed to get a 20% discount.": "audio_1-D-14_予習/4da2b2ce1895.mp3", "As a student, I feel motivated when I make progress on my research.": "audio_1-D-14_予習/3f0d026152eb.mp3", "The other day, I finished collecting data for my research at the river. I needed data on a lot of fish, so I had to catch quite a few of them. I was really happy when I finally caught enough to start to analyze.": "audio_1-D-14_予習/a0556f997558.mp3", "I get a lot of satisfaction from moments like that.": "audio_1-D-14_予習/d7f0288092dd.mp3"}};
 const KEY = "bizprep_" + D.lesson;
 const store = { get(k, d){ try{ const v = localStorage.getItem(KEY + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -195,9 +260,15 @@ const plain = s => String(s ?? "").replace(/\*/g, "");
 // 🔊 は英文の開閉と別のボタン（押しても表示状態は変わらない）
 const say = (t, label = "") => `<button type="button" class="say" data-say="${esc(plain(t))}" aria-label="${label ? esc(label) + "を" : "英文を"}読み上げ"><span aria-hidden="true">🔊</span>${label ? `<span class="sl">読み上げ</span>` : ""}</button>`;
 const en = text => `<div class="en s0" role="button" tabindex="0" aria-expanded="false"><span class="hint">タップで英語</span><span class="txt">${md(text)}</span></div>`;
+// 英語表現ノート（表現メモ）へ移動するボタン（D.move のときだけ。/bizmate-prep-draft）。日本語はこのページの訳のまま送る
+const MV = !!D.move;
+// 英単語ノートへ移動するボタン（D.move のときだけ。VOCABULARY の語）。意味はこのページの訳を「だいたいの意味」として送る
+const vmvBtn = v => MV && v.en ? `<button type="button" class="vmv" data-word="${esc(plain(v.en))}" data-ja="${esc(plain(v.ja))}" aria-pressed="false"></button>` : "";
+const mvBtn = (ja, e, kind) => MV && ja && e ? `<button type="button" class="mv" data-ja="${esc(plain(ja))}" data-en="${esc(plain(e))}" data-kind="${esc(kind)}" aria-pressed="false"></button>` : "";
 
 const talks = D.talks || [];
 const T = D.try || {}, hasTry = !!(T.items?.length || T.vocab?.length);
+const hasQa = !!D.qa?.length;
 const hasRv = !!D.review?.items?.length, hasSee = !!D.see?.length, hasAlts = !!D.alts?.length, hasPh = !!D.phrases?.length, hasNotes = !!D.notes?.length;
 
 let h = `<header class="head"><h1>${esc(D.title)}</h1><div class="meta"><span>${esc(D.lesson)}</span><span>テーマ: ${esc(D.theme)}</span><span>作成日: ${esc(D.date)}</span></div></header>`;
@@ -207,6 +278,7 @@ if (hasRv) h += `<a href="#review"><span class="long">前回の</span>復習</a>
 if (hasSee) h += `<a href="#see">SEE<span class="long">&nbsp;— 教材の全文</span></a>`;
 if (hasTry) h += `<a href="#try">TRY<span class="long">&nbsp;— 役になって話す</span></a>`;
 if (talks.length) h += `<a href="#act">ACT<span class="long">&nbsp;— 話す文</span></a>`;
+if (hasQa) h += `<a href="#qa"><span class="long">ACTのあとの</span>質問</a>`;
 if (hasAlts) h += `<a href="#alts">言い換え</a>`;
 if (hasPh) h += `<a href="#phSec"><span class="long">今回覚えたい英語</span>表現</a>`;
 if (hasNotes) h += `<a href="#memo">メモ</a>`;
@@ -240,7 +312,7 @@ if (hasTry) {
   h += `<section class="sec" id="try" aria-labelledby="h-try"><h2 id="h-try"><span class="k">TRY</span> — 役になって話す</h2>${T.lead ? `<p class="lead">${md(T.lead)}</p>` : ""}`;
   if (T.vocab?.length) {
     h += `<div class="blk"><div class="blk-head"><h3>VOCABULARY</h3></div>${T.vocab_lead ? `<p class="lead">${md(T.vocab_lead)}</p>` : ""}<div class="vocab">`;
-    T.vocab.forEach(v => h += `<div class="voc"><div><p class="v-en">${md(v.en)}</p><p class="v-ja">${md(v.ja)}</p></div>${say(v.en)}</div>`);
+    T.vocab.forEach(v => h += `<div class="voc"><div><p class="v-en">${md(v.en)}</p><p class="v-ja">${md(v.ja)}</p>${vmvBtn(v)}</div>${say(v.en)}</div>`);
     h += `</div></div>`;
   }
   if (T.example?.en) {
@@ -258,18 +330,36 @@ if (hasTry) {
 // ACT: 段落（区分）ごとに、日本語のすぐ横／下に対応する英文。🔊は段落の通し文（読み上げ単位は従来どおり）
 if (talks.length) {
   h += `<section class="sec" id="act" aria-labelledby="h-act"><h2 id="h-act"><span class="k">ACT</span> — 話す文${talks.length === 1 ? `<span class="tag">${esc(talks[0].name)}</span>` : ""}</h2>`;
+  if (MV) h += `<p class="lead">各文の「この表現を英語表現ノートへ移動する」を押すと、英語表現ノート（表現メモ）の未清書メモに入ります。「清書して」で清書されます（日本語はこのページの訳のまま）。</p>`;
   if (talks.length > 1) h += `<div class="talk-tabs" role="group" aria-label="内容">${talks.map((t, i) => `<button type="button" class="chip tabBtn" data-i="${i}" aria-pressed="false">${esc(t.name)}</button>`).join("")}</div>`;
   talks.forEach((t, ti) => {
     h += `<div class="talk" data-i="${ti}">${t.scene ? `<p class="scene">場面: ${md(t.scene)}</p>` : ""}`;
     t.sections.forEach(s => {
       h += `<div class="blk"><div class="blk-head"><h3>${esc(s.heading || "")}</h3>${say(s.lines.map(l => l.en).join(" "), s.heading || "この段落")}</div>`;
-      s.lines.forEach(l => h += `<div class="pair"><p class="ja">${md(l.ja)}</p>${en(l.en)}</div>`);
+      s.lines.forEach(l => h += MV
+        ? `<div class="pair"><p class="ja">${md(l.ja)}</p><div class="en-col">${en(l.en)}${mvBtn(l.ja, l.en, "ACT")}</div></div>`
+        : `<div class="pair"><p class="ja">${md(l.ja)}</p>${en(l.en)}</div>`);
       h += `</div>`;
     });
     // 話す長さの目安（1分 ≒ 130語）
     const words = t.sections.flatMap(s => s.lines.map(l => plain(l.en))).join(" ").split(/\s+/).filter(Boolean).length;
     const sec = Math.round(words / 130 * 60);
     h += `<p class="len">約${words}語 ・ 話すと約${Math.floor(sec / 60)}分${String(sec % 60).padStart(2, "0")}秒</p>`;
+    h += `</div>`;
+  });
+  h += `</section>`;
+}
+
+// ACTのあとの質問: 講師に聞かれそうな質問（英語は常に表示・🔊）→ 答えの例（日本語のすぐ横／下に英文・開閉）
+if (hasQa) {
+  h += `<section class="sec" id="qa" aria-labelledby="h-qa"><h2 id="h-qa">ACTのあとの質問 — 講師に聞かれそうなこと</h2><p class="lead">質問を聞いて（🔊）、日本語を見て答えを言ってみる → タップで確認。${MV ? "質問と答えの各文も「この表現を英語表現ノートへ移動する」で英語表現ノートに入れられます（日本語はこのページの訳のまま）。" : ""}</p>`;
+  D.qa.forEach((x, i) => {
+    const a = x.a || [];
+    h += `<div class="blk qa"><div class="blk-head"><h3>Q${i + 1}. ${md(x.q)}</h3>${say(x.q, "質問")}</div><div class="qa-q">${x.q_ja ? `<p class="q-ja">${md(x.q_ja)}</p>` : ""}${mvBtn(x.q_ja, x.q, "講師の質問")}</div>`;
+    if (a.length) h += `<div class="blk-head a-head"><span class="lb">答えの例</span>${say(a.map(l => l.en).join(" "), "答え")}</div>`;
+    a.forEach(l => h += MV
+      ? `<div class="pair"><p class="ja">${md(l.ja)}</p><div class="en-col">${en(l.en)}${mvBtn(l.ja, l.en, "質問への答え")}</div></div>`
+      : `<div class="pair"><p class="ja">${md(l.ja)}</p>${en(l.en)}</div>`);
     h += `</div>`;
   });
   h += `</section>`;
@@ -282,11 +372,11 @@ if (hasAlts) {
 }
 // 今回覚えたい英語表現
 if (hasPh) {
-  h += `<section class="sec" id="phSec" aria-labelledby="h-ph"><h2 id="h-ph">今回覚えたい英語表現</h2><p class="lead">日本語を見て英語を言ってみる → タップで確認。言えたら「覚えた」。</p>`;
-  const srcCls = t => t === "ノート" ? "src-note" : t === "テーマ" ? "src-theme" : "";
+  h += `<section class="sec" id="phSec" aria-labelledby="h-ph"><h2 id="h-ph">今回覚えたい英語表現</h2><p class="lead">日本語を見て英語を言ってみる → タップで確認。言えたら「覚えた」。${MV ? "例文も「この表現を英語表現ノートへ移動する」で英語表現ノートに入れられます（日本語は訳のまま）。" : ""}</p>`;
+  const srcCls = t => t === "ノート" || t === "下書き" ? "src-note" : t === "テーマ" ? "src-theme" : t === "SEE" ? "src-see" : t === "直し" ? "src-fix" : "";
   const tags = new Set(D.phrases.map(p => p.tag));
-  if (tags.has("ノート") || tags.has("テーマ"))
-    h += `<div class="legend">${tags.has("ノート") ? `<span><i style="background:var(--src-note)"></i>ノート＝授業ノートの赤字</span>` : ""}${tags.has("テーマ") ? `<span><i style="background:var(--src-theme)"></i>テーマ＝Claudeが考えたテーマの表現</span>` : ""}</div>`;
+  if (["ノート", "下書き", "テーマ", "SEE", "直し"].some(t => tags.has(t)))
+    h += `<div class="legend">${tags.has("SEE") ? `<span><i style="background:var(--src-see)"></i>SEE＝教材SEEの青字（型）</span>` : ""}${tags.has("直し") ? `<span><i style="background:var(--src-fix)"></i>直し＝ACTで大きく直したところ</span>` : ""}${tags.has("ノート") ? `<span><i style="background:var(--src-note)"></i>ノート＝授業ノートの赤字</span>` : ""}${tags.has("下書き") ? `<span><i style="background:var(--src-note)"></i>下書き＝下書きで分からなかったところ</span>` : ""}${tags.has("テーマ") ? `<span><i style="background:var(--src-theme)"></i>テーマ＝Claudeが考えたテーマの表現</span>` : ""}</div>`;
   h += `<div class="phtools"><button type="button" class="chip" id="hideDoneBtn" aria-pressed="false">覚えたものを隠す</button><span class="count" id="phCount" aria-live="polite"></span></div><div class="phlist">`;
   D.phrases.forEach((p, i) => {
     h += `<article class="ph ${srcCls(p.tag)}" data-i="${i}"><div class="ph-head">${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}<p class="ja">${md(p.ja)}</p><button type="button" class="done" aria-pressed="false">覚えた</button></div>`;
@@ -295,6 +385,7 @@ if (hasPh) {
       h += `<div class="ph-sub">`;
       if (p.note) h += `<p class="note">💡 ${md(p.note)}</p>`;
       if (p.ex) h += `<p class="ex">例: ${md(p.ex)}</p>`;
+      if (p.ex && p.ex_ja) h += `<p class="ex-ja">訳: ${md(p.ex_ja)}</p>${mvBtn(p.ex_ja, p.ex, "覚えたい表現")}`;
       h += `</div>`;
     }
     h += `</article>`;
@@ -347,6 +438,8 @@ const syncMode = () => {
 const toggleEn = b => { setState(b, b.classList.contains("s0") ? 2 : 0); syncMode(); };
 document.addEventListener("click", e => {
   const sb = e.target.closest(".say"); if (sb){ e.stopPropagation(); if (sb === curBtn) stopAudio(); else speak(sb.dataset.say, sb); return; }
+  const mb = e.target.closest(".mv"); if (mb){ toggleMove(mb); return; }
+  const vb = e.target.closest(".vmv"); if (vb){ toggleVMove(vb); return; }
   const b = e.target.closest(".en");
   if (b){ if (b.classList.contains("s2") && String(getSelection()).trim()) return; toggleEn(b); } // 文字を選択中は閉じない
 });
@@ -382,6 +475,124 @@ if (phSec) {
   const hdb = document.getElementById("hideDoneBtn");
   hdb.onclick = () => { const on = !phSec.classList.contains("hideDone"); phSec.classList.toggle("hideDone", on); hdb.setAttribute("aria-pressed", on ? "true" : "false"); };
   refresh();
+}
+/* 英語表現ノート（表現メモ）へ移動（D.move のときだけ）
+   表現メモ（expression-notes）とこのサイトは同じ andou0902haruka-code.github.io なので localStorage が共通。
+   押すと表現メモの未清書メモ（phraseNote_pending）に ✍️ 日本語＋英語 の形（en_mine・mode:"pair"）で入れ、
+   PendingInbox で受け箱 reviewLists/{合言葉}__phrase_inbox にも送る。「清書して」で /phrase-note-add が清書する
+   （src:"note"・srcRef:"Bizmate予習/<番号> ACT|覚えたい表現" → 💼 Bizmate。keepJa:true＝日本語は一字も変えない）。
+   移動したかどうかは bizprep_<lesson>moved {英文: 時刻}（この端末だけ）。 */
+const PN_PENDING = "phraseNote_pending";
+const normJa = s => String(s ?? "").replace(/[\s　]+/g, " ").trim().replace(/[。．、，!！?？…~〜.]+$/, "").toLowerCase();
+function pnPending(){ try{ const v = JSON.parse(localStorage.getItem(PN_PENDING) || "[]"); return Array.isArray(v) ? v : []; }catch(e){ return []; } }
+function pnSetPending(list){
+  try{ localStorage.setItem(PN_PENDING, JSON.stringify(list)); }catch(e){}
+  if (window.PendingInbox) window.PendingInbox.push("phrase_inbox", list);
+}
+const hasSync = () => { try{ const v = localStorage.getItem("aien_sync_id"); return !!v && v !== "__none__"; }catch(e){ return false; } };
+let moved = store.get("moved", {});
+const mvKey = b => b.dataset.en.trim();
+const MV_MSG = {
+  added: "英語表現ノートの未清書メモに入れました（「清書して」で清書されます）",
+  local: "英語表現ノートの未清書メモに入れました。※合言葉が未設定なので、この端末の英語表現ノートにだけ入っています",
+  already: "英語表現ノートの未清書メモにすでにあります",
+  removed: "取り消しました（英語表現ノートの未清書メモから外しました）",
+  elsewhere: "取り消しました。※清書ずみ、または別の端末で入れたものは英語表現ノート側で削除してください"
+};
+function toast(msg){
+  let el = document.getElementById("toast");
+  if (!el){ el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 3200);
+}
+function mvRefresh(){
+  document.querySelectorAll(".mv").forEach(b => {
+    const on = !!moved[mvKey(b)];
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.innerHTML = on ? `<span aria-hidden="true">✓</span>英語表現ノートへ移動ずみ（押すと取り消し）` : `<span aria-hidden="true">📝</span>この表現を英語表現ノートへ移動する`;
+  });
+}
+function toggleMove(b){
+  const ja = b.dataset.ja, k = mvKey(b), bk = (D.no || D.lesson) + "|" + k;
+  let list = pnPending(), res;
+  if (moved[k]) {
+    const n = list.length;
+    list = list.filter(p => p.bizKey !== bk);
+    res = list.length < n ? "removed" : "elsewhere";
+    if (res === "removed") pnSetPending(list);
+    delete moved[k];
+  } else {
+    const dup = list.some(p => p.bizKey === bk || normJa(p.ja) === normJa(ja));
+    if (!dup) {
+      const id = Math.max(Date.now(), ...list.map(p => (+p.id || 0) + 1));
+      list.unshift({ id, ja, en_mine: k, mode: "pair", en_rough: null, savedAt: new Date().toISOString(),
+        src: "note", srcRef: "Bizmate予習/" + (D.no || D.lesson) + " " + b.dataset.kind, keepJa: true, bizKey: bk });
+      pnSetPending(list);
+    }
+    res = dup ? "already" : hasSync() ? "added" : "local";
+    moved[k] = Date.now();
+  }
+  store.set("moved", moved);
+  mvRefresh();
+  toast(MV_MSG[res]);
+}
+/* 英単語ノートへ移動（D.move のときだけ・VOCABULARY の語）
+   英単語ノート（vocab-notes）も同じ github.io なので、押すと未清書メモ（vocabNote_pending）に
+   {word, memo:"", rough:この訳, src:"note", srcRef:"Bizmate予習/<番号> VOCABULARY", bizKey} を入れ、
+   PendingInbox で受け箱 reviewLists/{合言葉}__vocab_inbox にも送る。「清書して」で /vocab-note-add が単語カードにする（💼 Bizmate）。
+   移動したかどうかは bizprep_<lesson>vmoved {語: 時刻}（この端末だけ）。 */
+const VN_PENDING = "vocabNote_pending";
+const normW = s => String(s ?? "").replace(/[\s　]+/g, " ").trim().replace(/[。．、，!！?？…~〜.]+$/, "").toLowerCase();
+function vnPending(){ try{ const v = JSON.parse(localStorage.getItem(VN_PENDING) || "[]"); return Array.isArray(v) ? v : []; }catch(e){ return []; } }
+function vnSetPending(list){
+  try{ localStorage.setItem(VN_PENDING, JSON.stringify(list)); }catch(e){}
+  if (window.PendingInbox) window.PendingInbox.push("vocab_inbox", list);
+}
+let vmoved = store.get("vmoved", {});
+const VN_MSG = {
+  added: "英単語ノートの未清書メモに入れました（「清書して」で単語カードになります）",
+  local: "英単語ノートの未清書メモに入れました。※合言葉が未設定なので、この端末の英単語ノートにだけ入っています",
+  already: "英単語ノートの未清書メモにすでにあります",
+  removed: "取り消しました（英単語ノートの未清書メモから外しました）",
+  elsewhere: "取り消しました。※清書ずみ、または別の端末で入れたものは英単語ノート側で削除してください"
+};
+function vmvRefresh(){
+  document.querySelectorAll(".vmv").forEach(b => {
+    const on = !!vmoved[b.dataset.word.trim()];
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.innerHTML = on ? `<span aria-hidden="true">✓</span>英単語ノートへ移動ずみ（押すと取り消し）` : `<span aria-hidden="true">📕</span>この単語を英単語ノートへ移動する`;
+  });
+}
+function toggleVMove(b){
+  const w = b.dataset.word.trim(), bk = (D.no || D.lesson) + "|v|" + w;
+  let list = vnPending(), res;
+  if (vmoved[w]) {
+    const n = list.length;
+    list = list.filter(p => p.bizKey !== bk);
+    res = list.length < n ? "removed" : "elsewhere";
+    if (res === "removed") vnSetPending(list);
+    delete vmoved[w];
+  } else {
+    const dup = list.some(p => p.bizKey === bk || normW(p.word) === normW(w));
+    if (!dup) {
+      const id = Math.max(Date.now(), ...list.map(p => (+p.id || 0) + 1));
+      list.unshift({ id, word: w, memo: "", rough: b.dataset.ja || "", savedAt: new Date().toISOString(),
+        src: "note", srcRef: "Bizmate予習/" + (D.no || D.lesson) + " VOCABULARY", bizKey: bk });
+      vnSetPending(list);
+    }
+    res = dup ? "already" : hasSync() ? "added" : "local";
+    vmoved[w] = Date.now();
+  }
+  store.set("vmoved", vmoved);
+  vmvRefresh();
+  toast(VN_MSG[res]);
+}
+if (MV) {
+  mvRefresh();
+  vmvRefresh();
+  if (window.PendingInbox && document.querySelector(".vmv")) window.PendingInbox.push("vocab_inbox", vnPending());
+  // 前に押したぶんが送れていなかったときのため、開いたときにこの端末の未清書メモを受け箱へ（中身が同じなら送らない）
+  if (window.PendingInbox) window.PendingInbox.push("phrase_inbox", pnPending());
 }
 // 目次: いま読んでいるセクションを示す
 const tocLinks = [...document.querySelectorAll(".toc a")];

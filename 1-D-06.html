@@ -175,9 +175,15 @@ h2 .tag{font-size:.8125rem}
 
 /* 英語表現ノート（表現メモ）へ移動（D.move のときだけ・/bizmate-prep-draft） */
 .en-col{display:grid;gap:6px;min-width:0}
-.mv{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:40px;max-width:100%;padding:4px 12px;border:1px dashed var(--line);border-radius:8px;background:none;color:var(--sub);font-size:.8125em;font-weight:600;line-height:1.4;text-align:left;cursor:pointer}
-.mv:hover{border-color:var(--accent);color:var(--accent-ink)}
-.mv[aria-pressed="true"]{border-style:solid;border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.mv,.vmv{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:40px;max-width:100%;padding:4px 12px;border:1px dashed var(--line);border-radius:8px;background:none;color:var(--sub);font-size:.8125em;font-weight:600;line-height:1.4;text-align:left;cursor:pointer}
+.mv:hover,.vmv:hover{border-color:var(--accent);color:var(--accent-ink)}
+.mv[aria-pressed="true"],.vmv[aria-pressed="true"]{border-style:solid;border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.voc .vmv{margin-top:6px}
+/* ACTのあとの質問（D.qa があるときだけ・/bizmate-prep-draft）: 講師の質問（英語は常に表示）＋答えの例（ACTと同じ日英ペア） */
+.qa .q-ja{color:var(--sub);font-size:.9375em;margin:-6px 0 8px}
+.qa .qa-q{margin:0 0 14px}
+.qa .a-head{margin:6px 0 10px}
+.qa .a-head .lb{flex:1;font-size:.875em;font-weight:700;color:var(--sub)}
 .ph-sub .ex-ja{font-size:.96875em;line-height:1.75;color:var(--sub);overflow-wrap:anywhere}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);z-index:30;width:max-content;max-width:calc(100% - 32px);padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:.875em;line-height:1.6;box-shadow:0 4px 16px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -256,10 +262,13 @@ const say = (t, label = "") => `<button type="button" class="say" data-say="${es
 const en = text => `<div class="en s0" role="button" tabindex="0" aria-expanded="false"><span class="hint">タップで英語</span><span class="txt">${md(text)}</span></div>`;
 // 英語表現ノート（表現メモ）へ移動するボタン（D.move のときだけ。/bizmate-prep-draft）。日本語はこのページの訳のまま送る
 const MV = !!D.move;
+// 英単語ノートへ移動するボタン（D.move のときだけ。VOCABULARY の語）。意味はこのページの訳を「だいたいの意味」として送る
+const vmvBtn = v => MV && v.en ? `<button type="button" class="vmv" data-word="${esc(plain(v.en))}" data-ja="${esc(plain(v.ja))}" aria-pressed="false"></button>` : "";
 const mvBtn = (ja, e, kind) => MV && ja && e ? `<button type="button" class="mv" data-ja="${esc(plain(ja))}" data-en="${esc(plain(e))}" data-kind="${esc(kind)}" aria-pressed="false"></button>` : "";
 
 const talks = D.talks || [];
 const T = D.try || {}, hasTry = !!(T.items?.length || T.vocab?.length);
+const hasQa = !!D.qa?.length;
 const hasRv = !!D.review?.items?.length, hasSee = !!D.see?.length, hasAlts = !!D.alts?.length, hasPh = !!D.phrases?.length, hasNotes = !!D.notes?.length;
 
 let h = `<header class="head"><h1>${esc(D.title)}</h1><div class="meta"><span>${esc(D.lesson)}</span><span>テーマ: ${esc(D.theme)}</span><span>作成日: ${esc(D.date)}</span></div></header>`;
@@ -269,6 +278,7 @@ if (hasRv) h += `<a href="#review"><span class="long">前回の</span>復習</a>
 if (hasSee) h += `<a href="#see">SEE<span class="long">&nbsp;— 教材の全文</span></a>`;
 if (hasTry) h += `<a href="#try">TRY<span class="long">&nbsp;— 役になって話す</span></a>`;
 if (talks.length) h += `<a href="#act">ACT<span class="long">&nbsp;— 話す文</span></a>`;
+if (hasQa) h += `<a href="#qa"><span class="long">ACTのあとの</span>質問</a>`;
 if (hasAlts) h += `<a href="#alts">言い換え</a>`;
 if (hasPh) h += `<a href="#phSec"><span class="long">今回覚えたい英語</span>表現</a>`;
 if (hasNotes) h += `<a href="#memo">メモ</a>`;
@@ -302,7 +312,7 @@ if (hasTry) {
   h += `<section class="sec" id="try" aria-labelledby="h-try"><h2 id="h-try"><span class="k">TRY</span> — 役になって話す</h2>${T.lead ? `<p class="lead">${md(T.lead)}</p>` : ""}`;
   if (T.vocab?.length) {
     h += `<div class="blk"><div class="blk-head"><h3>VOCABULARY</h3></div>${T.vocab_lead ? `<p class="lead">${md(T.vocab_lead)}</p>` : ""}<div class="vocab">`;
-    T.vocab.forEach(v => h += `<div class="voc"><div><p class="v-en">${md(v.en)}</p><p class="v-ja">${md(v.ja)}</p></div>${say(v.en)}</div>`);
+    T.vocab.forEach(v => h += `<div class="voc"><div><p class="v-en">${md(v.en)}</p><p class="v-ja">${md(v.ja)}</p>${vmvBtn(v)}</div>${say(v.en)}</div>`);
     h += `</div></div>`;
   }
   if (T.example?.en) {
@@ -335,6 +345,21 @@ if (talks.length) {
     const words = t.sections.flatMap(s => s.lines.map(l => plain(l.en))).join(" ").split(/\s+/).filter(Boolean).length;
     const sec = Math.round(words / 130 * 60);
     h += `<p class="len">約${words}語 ・ 話すと約${Math.floor(sec / 60)}分${String(sec % 60).padStart(2, "0")}秒</p>`;
+    h += `</div>`;
+  });
+  h += `</section>`;
+}
+
+// ACTのあとの質問: 講師に聞かれそうな質問（英語は常に表示・🔊）→ 答えの例（日本語のすぐ横／下に英文・開閉）
+if (hasQa) {
+  h += `<section class="sec" id="qa" aria-labelledby="h-qa"><h2 id="h-qa">ACTのあとの質問 — 講師に聞かれそうなこと</h2><p class="lead">質問を聞いて（🔊）、日本語を見て答えを言ってみる → タップで確認。${MV ? "質問と答えの各文も「この表現を英語表現ノートへ移動する」で英語表現ノートに入れられます（日本語はこのページの訳のまま）。" : ""}</p>`;
+  D.qa.forEach((x, i) => {
+    const a = x.a || [];
+    h += `<div class="blk qa"><div class="blk-head"><h3>Q${i + 1}. ${md(x.q)}</h3>${say(x.q, "質問")}</div><div class="qa-q">${x.q_ja ? `<p class="q-ja">${md(x.q_ja)}</p>` : ""}${mvBtn(x.q_ja, x.q, "講師の質問")}</div>`;
+    if (a.length) h += `<div class="blk-head a-head"><span class="lb">答えの例</span>${say(a.map(l => l.en).join(" "), "答え")}</div>`;
+    a.forEach(l => h += MV
+      ? `<div class="pair"><p class="ja">${md(l.ja)}</p><div class="en-col">${en(l.en)}${mvBtn(l.ja, l.en, "質問への答え")}</div></div>`
+      : `<div class="pair"><p class="ja">${md(l.ja)}</p>${en(l.en)}</div>`);
     h += `</div>`;
   });
   h += `</section>`;
@@ -414,6 +439,7 @@ const toggleEn = b => { setState(b, b.classList.contains("s0") ? 2 : 0); syncMod
 document.addEventListener("click", e => {
   const sb = e.target.closest(".say"); if (sb){ e.stopPropagation(); if (sb === curBtn) stopAudio(); else speak(sb.dataset.say, sb); return; }
   const mb = e.target.closest(".mv"); if (mb){ toggleMove(mb); return; }
+  const vb = e.target.closest(".vmv"); if (vb){ toggleVMove(vb); return; }
   const b = e.target.closest(".en");
   if (b){ if (b.classList.contains("s2") && String(getSelection()).trim()) return; toggleEn(b); } // 文字を選択中は閉じない
 });
@@ -510,8 +536,61 @@ function toggleMove(b){
   mvRefresh();
   toast(MV_MSG[res]);
 }
+/* 英単語ノートへ移動（D.move のときだけ・VOCABULARY の語）
+   英単語ノート（vocab-notes）も同じ github.io なので、押すと未清書メモ（vocabNote_pending）に
+   {word, memo:"", rough:この訳, src:"note", srcRef:"Bizmate予習/<番号> VOCABULARY", bizKey} を入れ、
+   PendingInbox で受け箱 reviewLists/{合言葉}__vocab_inbox にも送る。「清書して」で /vocab-note-add が単語カードにする（💼 Bizmate）。
+   移動したかどうかは bizprep_<lesson>vmoved {語: 時刻}（この端末だけ）。 */
+const VN_PENDING = "vocabNote_pending";
+const normW = s => String(s ?? "").replace(/[\s　]+/g, " ").trim().replace(/[。．、，!！?？…~〜.]+$/, "").toLowerCase();
+function vnPending(){ try{ const v = JSON.parse(localStorage.getItem(VN_PENDING) || "[]"); return Array.isArray(v) ? v : []; }catch(e){ return []; } }
+function vnSetPending(list){
+  try{ localStorage.setItem(VN_PENDING, JSON.stringify(list)); }catch(e){}
+  if (window.PendingInbox) window.PendingInbox.push("vocab_inbox", list);
+}
+let vmoved = store.get("vmoved", {});
+const VN_MSG = {
+  added: "英単語ノートの未清書メモに入れました（「清書して」で単語カードになります）",
+  local: "英単語ノートの未清書メモに入れました。※合言葉が未設定なので、この端末の英単語ノートにだけ入っています",
+  already: "英単語ノートの未清書メモにすでにあります",
+  removed: "取り消しました（英単語ノートの未清書メモから外しました）",
+  elsewhere: "取り消しました。※清書ずみ、または別の端末で入れたものは英単語ノート側で削除してください"
+};
+function vmvRefresh(){
+  document.querySelectorAll(".vmv").forEach(b => {
+    const on = !!vmoved[b.dataset.word.trim()];
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.innerHTML = on ? `<span aria-hidden="true">✓</span>英単語ノートへ移動ずみ（押すと取り消し）` : `<span aria-hidden="true">📕</span>この単語を英単語ノートへ移動する`;
+  });
+}
+function toggleVMove(b){
+  const w = b.dataset.word.trim(), bk = (D.no || D.lesson) + "|v|" + w;
+  let list = vnPending(), res;
+  if (vmoved[w]) {
+    const n = list.length;
+    list = list.filter(p => p.bizKey !== bk);
+    res = list.length < n ? "removed" : "elsewhere";
+    if (res === "removed") vnSetPending(list);
+    delete vmoved[w];
+  } else {
+    const dup = list.some(p => p.bizKey === bk || normW(p.word) === normW(w));
+    if (!dup) {
+      const id = Math.max(Date.now(), ...list.map(p => (+p.id || 0) + 1));
+      list.unshift({ id, word: w, memo: "", rough: b.dataset.ja || "", savedAt: new Date().toISOString(),
+        src: "note", srcRef: "Bizmate予習/" + (D.no || D.lesson) + " VOCABULARY", bizKey: bk });
+      vnSetPending(list);
+    }
+    res = dup ? "already" : hasSync() ? "added" : "local";
+    vmoved[w] = Date.now();
+  }
+  store.set("vmoved", vmoved);
+  vmvRefresh();
+  toast(VN_MSG[res]);
+}
 if (MV) {
   mvRefresh();
+  vmvRefresh();
+  if (window.PendingInbox && document.querySelector(".vmv")) window.PendingInbox.push("vocab_inbox", vnPending());
   // 前に押したぶんが送れていなかったときのため、開いたときにこの端末の未清書メモを受け箱へ（中身が同じなら送らない）
   if (window.PendingInbox) window.PendingInbox.push("phrase_inbox", pnPending());
 }
