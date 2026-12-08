@@ -14,6 +14,7 @@
   --src-note:#b8352a;--src-note-soft:#fbefed;--on-note:#fff;
   --src-theme:#6a45bd;--src-theme-soft:#f3eefb;--on-theme:#fff;
   --src-review:#1d7470;--src-review-soft:#e6f3f2;--on-review:#fff;
+  --src-see:#1d66a8;--on-see:#fff;--src-fix:#a65400;--on-fix:#fff;
   --focus:#e08a00;--bar-h:56px;
 }
 @media (prefers-color-scheme:dark){:root{
@@ -23,6 +24,7 @@
   --src-note:#f0897f;--src-note-soft:#33201f;--on-note:#1a0f0e;
   --src-theme:#b8a0f3;--src-theme-soft:#29233c;--on-theme:#150f24;
   --src-review:#6cc9c2;--src-review-soft:#183130;--on-review:#0c1a19;
+  --src-see:#72b4ec;--on-see:#0f1720;--src-fix:#f0a35a;--on-fix:#1f1206;
   --focus:#ffb547;
 }}
 *{box-sizing:border-box}
@@ -128,7 +130,7 @@ h2 .tag{font-size:.8125rem}
 .tbl th,.tbl td{border-bottom:1px solid var(--line-soft);padding:8px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .tbl th{color:var(--sub);font-weight:600;font-size:.875em}
 
-/* 今回覚えたい表現: 出どころで色分け（ノート＝赤ペンの赤／テーマ＝紫）＋タグの文字 */
+/* 今回覚えたい表現: 出どころで色分け（ノート・下書き＝赤ペンの赤／テーマ＝紫／SEE＝青／直し＝オレンジ）＋タグの文字 */
 .legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:.875em;color:var(--sub);margin:0 0 12px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
@@ -143,6 +145,10 @@ h2 .tag{font-size:.8125rem}
 .ph.src-theme{border-left-color:var(--src-theme)}
 .ph.src-note .tag{background:var(--src-note);color:var(--on-note)}
 .ph.src-theme .tag{background:var(--src-theme);color:var(--on-theme)}
+.ph.src-see{border-left-color:var(--src-see)}
+.ph.src-fix{border-left-color:var(--src-fix)}
+.ph.src-see .tag{background:var(--src-see);color:var(--on-see)}
+.ph.src-fix .tag{background:var(--src-fix);color:var(--on-fix)}
 .ph-head{display:flex;align-items:flex-start;gap:10px;margin:0 0 8px}
 .ph-head .tag{margin-top:5px}
 .ph-head .ja{flex:1;min-width:0;font-weight:700;font-size:1.125em;line-height:1.6;padding-top:1px;overflow-wrap:anywhere}
@@ -167,6 +173,15 @@ h2 .tag{font-size:.8125rem}
 .rv-head .ja{flex:1;min-width:0;font-weight:700;font-size:1.125em;line-height:1.6;padding-top:1px;overflow-wrap:anywhere}
 .rv .ph-sub{margin-top:10px}
 
+/* 英語表現ノート（表現メモ）へ移動（D.move のときだけ・/bizmate-prep-draft） */
+.en-col{display:grid;gap:6px;min-width:0}
+.mv{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:40px;max-width:100%;padding:4px 12px;border:1px dashed var(--line);border-radius:8px;background:none;color:var(--sub);font-size:.8125em;font-weight:600;line-height:1.4;text-align:left;cursor:pointer}
+.mv:hover{border-color:var(--accent);color:var(--accent-ink)}
+.mv[aria-pressed="true"]{border-style:solid;border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.ph-sub .ex-ja{font-size:.96875em;line-height:1.75;color:var(--sub);overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);z-index:30;width:max-content;max-width:calc(100% - 32px);padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:.875em;line-height:1.6;box-shadow:0 4px 16px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
 /* メモ */
 .memo{margin:0;padding-left:1.4em}
 .memo li{margin:0 0 10px;line-height:1.8}
@@ -182,8 +197,52 @@ h2 .tag{font-size:.8125rem}
 </style>
 </head>
 <body>
-<nav class="lnav" aria-label="レッスン切り替え"><label for="lsel">レッスン</label><select id="lsel" onchange="location.href=this.value"><option value="1-D-07_予習.html">1-E-18（最新） — 上司に目標を伝えるとき、目標 → 行動計画（3ステップ）→ やり遂げる約束 の順に話す</option><option value="1-E-17.html" selected>1-E-17 — 目標設定の面談で、次の目標 → 今の状況 → 来年の挑戦 の順にこれからの挑戦を話す</option><option value="1-E-16.html">1-E-16 — 新しい上司に、得意なこと → その例 → まだ伸ばしたいこと の順で自分のスキルを話す</option><option value="1-E-15.html">1-E-15 — S1 Hiro の見た目・性格・居場所 ／ S2 Amy の見た目・性格</option><option value="1-E-14.html">1-E-14 — 研究室の人の性格を、出てこない英単語の代わりに説明して、相手に教えてもらう</option><option value="1-E-13.html">1-E-13 — 研究室の人を、特徴をまとめて1人1文で説明する</option><option value="1-E-12.html">1-E-12 — 研究室の人の性格を、第一印象 → 実際の性格の順で説明する</option><option value="1-E-11.html">1-E-11 — 研究室の仲間と先生の見た目・服装・居場所を説明する</option><option value="1-E-10.html">1-E-10 — S1 うわさ＋感想 ／ S2 ニュース＋わからないこと＋期待・心配</option><option value="1-E-09.html">1-E-09 — ニュースを伝え、まだわからない点と期待を話す</option><option value="1-E-08.html">1-E-08 — 聞いたうわさについて、賛成・反対とその理由を話す</option><option value="1-E-07.html">1-E-07 — 最近読んだニュースを仲間に伝え、感想を話す</option><option value="1-E-06.html">1-E-06 — 研究室に入りたい学生が多いといううわさを仲間に伝え、気持ちを話す</option><option value="1-E-05.html">1-E-05 — S1 データ＋改善点＋提案 ／ S2 原因＋提案＋効果 × 会社ver・大学ver</option><option value="1-E-04.html">1-E-04 — 研究室の仲間に、データ分析の勉強会を提案して、その効果を説明する</option><option value="1-E-03.html">1-E-03 — 研究室の仲間に、集めた川のデータを共有しようと提案する</option><option value="1-E-02.html">1-E-02 — 卒業研究のデータ（川の魚2種と流速）を数字で説明する</option><option value="1-E-01.html">1-E-01 — 大学の授業の移動（離れた建物・冬の雪）を改善点として話す</option><option value="1-D-20.html">1-D-20 — Situation 1（決まり＋助言）／Situation 2（ほめる＋励ます）× 研究ver</option><option value="1-D-19.html">1-D-19 — テストでいい点が取れずに落ち込んでいる友だちを励ます</option><option value="1-D-18.html">1-D-18 — 研究室の仲間の発表を、先生がほめていたと伝えてほめる</option><option value="1-D-17.html">1-D-17 — 研究テーマが決まらない後輩に、先生に相談するよう助言する</option><option value="1-D-16.html">1-D-16 — 研究室の暗黙のルール（発表前の決まり）を後輩に説明する</option><option value="1-D-15.html">1-D-15 — Situation 1（問題＋相談）／Situation 2（ストレス＋やる気）× 研究ver</option><option value="1-D-14.html">1-D-14 — 卒業研究で何がやる気になるかを話す</option><option value="1-D-13.html">1-D-13 — 留学準備（英語の試験）と卒論のストレスについて話す</option><option value="1-D-12.html">1-D-12 — 研究のデータ分析について先輩にアドバイスを求める</option><option value="1-D-11.html">1-D-11 — 英語の勉強と大学の研究の両立</option><option value="1-D-10.html">1-D-10 — Situation 1（市場＋製品）／Situation 2（競合＋ブランドイメージ）× 大学ver・任天堂ver</option><option value="1-D-09.html">1-D-09 — パターン1 任天堂／パターン2 北大というブランド</option><option value="1-D-08.html">1-D-08 — 自分の大学の競合（ほかの大学）について話す</option><option value="1-D-07.html">1-D-07 — 自分の大学の教育（サービス）を紹介する</option><option value="1-D-06.html">1-D-06 — パターン1 大学入試市場／パターン2 映画市場／パターン3 高等教育市場（ノート）</option></select><a href="1-D-07_予習.html">最新のレッスンへ</a></nav>
+<nav class="lnav" aria-label="レッスン切り替え"><label for="lsel">レッスン</label><select id="lsel" onchange="location.href=this.value"><option value="1-D-07_予習.html">1-E-19（最新） — 上司にキャリアの計画を話すとき、将来の計画 → 不安なこと → やる気 の順に話す</option><option value="1-E-18.html">1-E-18 — 上司に目標を伝えるとき、目標 → 行動計画（3ステップ）→ やり遂げる約束 の順に話す</option><option value="1-E-17.html" selected>1-E-17 — 目標設定の面談で、次の目標 → 今の状況 → 来年の挑戦 の順にこれからの挑戦を話す</option><option value="1-E-16.html">1-E-16 — 新しい上司に、得意なこと → その例 → まだ伸ばしたいこと の順で自分のスキルを話す</option><option value="1-E-15.html">1-E-15 — S1 Hiro の見た目・性格・居場所 ／ S2 Amy の見た目・性格</option><option value="1-E-14.html">1-E-14 — 研究室の人の性格を、出てこない英単語の代わりに説明して、相手に教えてもらう</option><option value="1-E-13.html">1-E-13 — 研究室の人を、特徴をまとめて1人1文で説明する</option><option value="1-E-12.html">1-E-12 — 研究室の人の性格を、第一印象 → 実際の性格の順で説明する</option><option value="1-E-11.html">1-E-11 — 研究室の仲間と先生の見た目・服装・居場所を説明する</option><option value="1-E-10.html">1-E-10 — S1 うわさ＋感想 ／ S2 ニュース＋わからないこと＋期待・心配</option><option value="1-E-09.html">1-E-09 — ニュースを伝え、まだわからない点と期待を話す</option><option value="1-E-08.html">1-E-08 — 聞いたうわさについて、賛成・反対とその理由を話す</option><option value="1-E-07.html">1-E-07 — 最近読んだニュースを仲間に伝え、感想を話す</option><option value="1-E-06.html">1-E-06 — 研究室に入りたい学生が多いといううわさを仲間に伝え、気持ちを話す</option><option value="1-E-05.html">1-E-05 — S1 データ＋改善点＋提案 ／ S2 原因＋提案＋効果 × 会社ver・大学ver</option><option value="1-E-04.html">1-E-04 — 研究室の仲間に、データ分析の勉強会を提案して、その効果を説明する</option><option value="1-E-03.html">1-E-03 — 研究室の仲間に、集めた川のデータを共有しようと提案する</option><option value="1-E-02.html">1-E-02 — 卒業研究のデータ（川の魚2種と流速）を数字で説明する</option><option value="1-E-01.html">1-E-01 — 大学の授業の移動（離れた建物・冬の雪）を改善点として話す</option><option value="1-D-20.html">1-D-20 — Situation 1（決まり＋助言）／Situation 2（ほめる＋励ます）× 研究ver</option><option value="1-D-19.html">1-D-19 — テストでいい点が取れずに落ち込んでいる友だちを励ます</option><option value="1-D-18.html">1-D-18 — 研究室の仲間の発表を、先生がほめていたと伝えてほめる</option><option value="1-D-17.html">1-D-17 — 研究テーマが決まらない後輩に、先生に相談するよう助言する</option><option value="1-D-16.html">1-D-16 — 研究室の暗黙のルール（発表前の決まり）を後輩に説明する</option><option value="1-D-15.html">1-D-15 — Situation 1（問題＋相談）／Situation 2（ストレス＋やる気）× 研究ver</option><option value="1-D-14.html">1-D-14 — 卒業研究で何がやる気になるかを話す</option><option value="1-D-13.html">1-D-13 — 留学準備（英語の試験）と卒論のストレスについて話す</option><option value="1-D-12.html">1-D-12 — 研究のデータ分析について先輩にアドバイスを求める</option><option value="1-D-11.html">1-D-11 — 英語の勉強と大学の研究の両立</option><option value="1-D-10.html">1-D-10 — Situation 1（市場＋製品）／Situation 2（競合＋ブランドイメージ）× 大学ver・任天堂ver</option><option value="1-D-09.html">1-D-09 — パターン1 任天堂／パターン2 北大というブランド</option><option value="1-D-08.html">1-D-08 — 自分の大学の競合（ほかの大学）について話す</option><option value="1-D-07.html">1-D-07 — 自分の大学の教育（サービス）を紹介する</option><option value="1-D-06.html">1-D-06 — パターン1 大学入試市場／パターン2 映画市場／パターン3 高等教育市場（ノート）</option></select><a href="1-D-07_予習.html">最新のレッスンへ</a></nav>
 <div class="wrap" id="app"></div>
+<script>
+/* INBOX:JS:BEGIN */
+/* 未清書メモの受け箱（表現メモ・英単語ノート共通）。正本は .claude/skills_assets/auto-polish/inbox.js → inject.py で配る。
+   setPending() のたびに PendingInbox.push(名前, 一覧) を呼ぶと、この端末の未清書メモを丸ごと
+   reviewLists/{合言葉}__<名前> の dev_<端末ID> に書く（端末ごとに別の欄なので、iPhoneとPCで消し合わない）。
+   Mac の週1回の自動清書（weekly_polish.py）がこれを読み、清書ずみのものは次に開いたとき各端末の一覧から消える。
+   合言葉が無い端末・fetch が無い環境（テストのvm）では何もしない。送れなかったときは次に開いたとき送り直す。 */
+(function (G) {
+  if (G.PendingInbox) return;
+  var KEY = 'AIzaSyASWojYpZ3KJBYG9V30Y4BmplUFORYOelw';
+  var BASE = 'https://firestore.googleapis.com/v1/projects/ai-english-review/databases/(default)/documents/reviewLists/';
+  var timers = {};
+  function ls(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {}
+    return null;
+  }
+  function sid() { var v = ls('aien_sync_id'); return (v && v !== '__none__') ? v : null; }
+  function dev() {
+    var v = ls('aien_dev_id');
+    if (!v) { v = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); ls('aien_dev_id', v); }
+    return v;
+  }
+  function push(name, list) {
+    if (typeof fetch !== 'function') return;
+    var id = sid();
+    if (!id) return;
+    var json = JSON.stringify(list || []);
+    var sentKey = 'inbox_sent_' + name, mark = id + '|' + json;
+    if (ls(sentKey) === mark) return;   /* 送った中身と同じなら送らない */
+    clearTimeout(timers[name]);
+    timers[name] = setTimeout(function () {
+      var d = dev(), f = 'dev_' + d, a = 'at_' + d, body = { fields: {} };
+      body.fields[f] = { stringValue: json };
+      body.fields[a] = { timestampValue: new Date().toISOString() };
+      fetch(BASE + encodeURIComponent(id + '__' + name) + '?updateMask.fieldPaths=' + f
+        + '&updateMask.fieldPaths=' + a + '&key=' + KEY, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+      }).then(function (r) { if (r.ok) ls(sentKey, mark); }).catch(function () {});
+    }, 800);
+  }
+  G.PendingInbox = { push: push };
+})(typeof window !== 'undefined' ? window : this);
+/* INBOX:JS:END */
+</script>
 <script>
 const D = {"title": "Lesson 17 予習 — Talking About Future Challenges", "lesson": "Bizmates Level 1-E Lesson 17", "theme": "目標設定の面談で、次の目標 → 今の状況 → 来年の挑戦 の順にこれからの挑戦を話す", "date": "2026-12-04", "see_lead": "When you talk about your future challenges, try speaking in the following order.", "see": [{"heading": "Talking about your next career goal", "speaker": "Shige", "en": "I'd like to be an HR specialist in the future. To become one, I need to gain experience in hiring and training."}, {"heading": "Talking about your situation now", "speaker": "Shige", "en": "**What I'm doing now is** interviewing job applicants and managing employee records as an HR staff member. **I have some experience in** hiring. But **I haven't** dealt with training **yet**."}, {"heading": "Talking about future challenges", "speaker": "Shige", "en": "So **I'd like to try** planning a training program for new employees next year."}], "try": {"lead": "Imagine you are the following people and talk about your future challenges. An example is given to guide you. 次の目標 → 今の状況 → 来年の挑戦 の順に話す（ノートに答えが無いため、教材の例と同じ形で資料から作成）。", "example": {"name": "Hana", "info": [["将来", "Project Owner"], ["必要な経験", "✓ Experience in planning（あり） ／ □ Experience in taking leadership（まだ）"], ["今", "Handle tasks as project member"]], "en": "I'd like to be a project owner in the future. To become one, I need to gain experience in planning projects and taking leadership. What I'm doing now is handling tasks as a project member. I have some experience in planning, but I haven't experienced taking leadership yet. So I'd like to try leading a small team next year."}, "items": [{"no": "1", "name": "Eric", "info": [["将来", "Senior Engineer"], ["必要なこと", "✓ Knowledge of our software service（あり） ／ □ Experience in leading a team（まだ）"], ["今", "Write code as engineer"]], "lines": [{"ja": "将来は、シニアエンジニアになりたいです。", "en": "I'd like to be a senior engineer in the future."}, {"ja": "そうなるためには、自社のソフトウェアサービスの知識と、チームを率いる経験を身につける必要があります。", "en": "**To become one**, I need to gain knowledge of our software service and experience in leading a team."}, {"ja": "今やっているのは、エンジニアとしてコードを書くことです。", "en": "**What I'm doing now is** writing code as an engineer."}, {"ja": "自社のソフトウェアサービスの知識は少しありますが、チームを率いたことはまだありません。", "en": "I have some knowledge of our software service, but **I haven't** led a team **yet**."}, {"ja": "だから、来年は小さな開発チームを率いることに挑戦してみたいです。", "en": "So **I'd like to try** leading a small development team next year."}]}, {"no": "2", "name": "Kim", "info": [["将来", "Sales Director"], ["必要なこと", "✓ Manage teams to reach sales target（あり） ／ □ Experience in planning budgets（まだ）"], ["今", "Manage 2 sales teams as sales manager"]], "lines": [{"ja": "将来は、営業部長になりたいです。", "en": "I'd like to be a sales director in the future."}, {"ja": "そうなるためには、売上目標を達成できるようにチームをまとめる経験と、予算を立てる経験を積む必要があります。", "en": "**To become one**, I need to **gain experience in** managing teams to reach sales targets and planning budgets."}, {"ja": "今やっているのは、営業マネージャーとして2つの営業チームをまとめることです。", "en": "**What I'm doing now is** managing two sales teams as a sales manager."}, {"ja": "売上目標を達成できるようにチームをまとめた経験は少しありますが、予算を立てることにはまだ関わっていません。", "en": "**I have some experience in** managing teams to reach sales targets, but **I haven't dealt with** planning budgets **yet**."}, {"ja": "だから、来年は自分のチームの予算を立てることに挑戦してみたいです。", "en": "So **I'd like to try** planning a budget for my team next year."}]}]}, "talks": [{"name": "海外の水産会社", "scene": "教材「上司との目標設定の面談で、次に仕事で成し遂げたいことを聞かれる」→ 自分版「**指導教員との進路面談で、将来の目標（海外の水産会社で働く）→ 今の研究（北海道の川の魚のすみか）→ 来年の挑戦（留学）を話す**」", "sections": [{"heading": "Talking about your next career goal", "lines": [{"ja": "将来は、海外の水産会社で働きたいです。", "en": "I'd like to work for a foreign seafood company in the future."}, {"ja": "そうなるためには、留学の経験を積む必要があります。", "en": "**To become one**, I need to **gain experience in** studying abroad."}]}, {"heading": "Talking about your situation now", "lines": [{"ja": "今やっているのは、北海道の川の魚のすみかを説明する論文を書くことです。", "en": "**What I'm doing now is** writing a sci-paper that explains fish habitats in rivers in Hokkaido."}, {"ja": "データを集めたり、実験をしたりした経験は少しあります。", "en": "**I have some experience in** collecting data and conducting experiments."}, {"ja": "でも、ほかの国の研究者が魚のすみかをどう調べ、どう考えているのかを、もっと知りたいんです。", "en": "But I'd like to learn more about how researchers in other countries study fish habitats and how they think about them."}]}, {"heading": "Talking about future challenges", "lines": [{"ja": "だから、来年は留学に挑戦してみたいです。", "en": "So **I'd like to try** studying abroad next year."}, {"ja": "そうした研究者から学びたいです。", "en": "I'd like to learn from those researchers."}, {"ja": "そして、その知識と経験を自分の研究に生かします。", "en": "And I will make use of that knowledge and experience in my research."}]}]}, {"name": "アニメーター", "scene": "海外の水産会社と同じ場面 → 自分版「**留学先の学校の面接や進路面談で、将来の目標（海外でアニメーターとして働く）→ 今の制作（人体デッサン・短いアニメーション）→ 来年の挑戦（留学）を話す**」（ノートとは別に、チャットでいただいた英文）", "sections": [{"heading": "Talking about your next career goal", "lines": [{"ja": "将来は、アニメーターになって海外で働きたいです。", "en": "I'd like to be an animator and work abroad in the future."}, {"ja": "そうなるためには、留学して経験を積む必要があります。", "en": "**To become one**, I need to **gain experience** by studying abroad."}]}, {"heading": "Talking about your situation now", "lines": [{"ja": "今やっているのは、人物を描くこと、特に人体を描くことです。", "en": "**What I'm doing now is** drawing figures, especially the human figure."}, {"ja": "ポートフォリオを充実させるために、短いアニメーションも作っています。", "en": "I'm also creating some short animations in order to build up my portfolio."}, {"ja": "体の動き（ボディメカニクス）に重点を置いたアニメーションを作った経験は少しあります。", "en": "**I have some experience** creating animations that focus on body mechanics."}, {"ja": "でも、キャラクターの気持ちを表すために表情を使うことには、まだ挑戦していません。", "en": "But **I haven't** tried using facial expressions to show how a character feels **yet**."}, {"ja": "海外に住んだこともありません。", "en": "I haven't lived abroad either."}]}, {"heading": "Talking about future challenges", "lines": [{"ja": "だから、来年は留学に挑戦してみたいです。", "en": "So **I'd like to try** studying abroad next year."}, {"ja": "アニメーションと実践的な英語の両方を学びたいです。", "en": "I'd like to learn both animation and practical English."}]}]}], "phrases": [{"tag": "ノート", "ja": "そうなるためには、〜する必要があります", "en": "**To become one**, I need to ~", "ex": "I'd like to be an animator. To become one, I need to practice every day.", "note": "one は前に出た a/an ＋ 職業（an animator など）をくり返さずに指す。ACT（アニメーター）では I'd like to be an animator のすぐあとに使っている。"}, {"tag": "ノート", "ja": "〜の経験を積む", "en": "**gain experience in** ~", "ex": "I need to gain experience in animation.", "note": "in のあとは分野の名詞か -ing。どうやって積むかは by ~ing で言う（ACT（アニメーター）の gain experience by studying abroad）。"}, {"tag": "ノート", "ja": "私が今やっているのは〜です", "en": "**What I'm doing now is** ~", "ex": "What I'm doing now is writing a research paper.", "note": "SEE の型（Talking about your situation now）。is のあとは -ing か名詞。どちらの ACT でも使っている。"}, {"tag": "ノート", "ja": "〜の経験が少しあります", "en": "**I have some experience in** ~", "ex": "I have some experience in collecting data.", "note": "SEE の型。some で「ある程度」と控えめに言える。in は省いてもよい（ACT（アニメーター）の I have some experience creating animations）。"}, {"tag": "ノート", "ja": "まだ〜することには関わってない", "en": "**I haven't dealt with** ~ **yet**", "ex": "I haven't dealt with planning budgets yet.", "note": "SEE の型 I haven't ~ yet に deal with（取り組む・関わる。過去分詞は dealt）を入れた形。with のあとは名詞か -ing。TRY（Kim）で使っている。"}, {"tag": "ノート", "ja": "〜に挑戦してみたいです", "en": "**I'd like to try** ~ing", "ex": "I'd like to try studying abroad next year.", "note": "SEE の型（Talking about future challenges）。try ~ing＝試しにやってみる（try to do は「〜しようと努力する」）。どちらの ACT でも使っている。"}, {"tag": "テーマ", "ja": "私の長期的な目標は、海外でアニメーターとして働くことです", "en": "**My long-term goal is** to work as an animator abroad.", "ex": "My long-term goal is to work as an animator abroad.", "note": "SEE の next career goal（次の目標）より先の話をするときに使う。1段落目の前に置くと、目標を2段階で話せる。"}, {"tag": "テーマ", "ja": "慣れた環境から一歩踏み出したいです", "en": "I'd like to **step out of my comfort zone**.", "ex": "I'd like to step out of my comfort zone.", "note": "comfort zone＝居心地のいい・慣れた範囲。留学に挑戦したい理由として、3段落目に足せる。"}, {"tag": "テーマ", "ja": "来年、アニメーションの学校に出願するつもりです", "en": "**I'm planning to apply to** an animation school next year.", "ex": "I'm planning to apply to an animation school next year.", "note": "apply to ＋ 学校・会社＝出願する・応募する（仕事・ポジションには apply for）。I'd like to try より具体的な予定を言える。"}, {"tag": "テーマ", "ja": "留学は、私のキャリアにとって大きな一歩になります", "en": "Studying abroad will be **a big step for** my career.", "ex": "Studying abroad will be a big step for my career.", "note": "挑戦の意味づけを1文で言える。So I'd like to try studying abroad next year. のあとに続けると自然。"}, {"tag": "テーマ", "ja": "それが来年の私の挑戦です", "en": "**That's my challenge for** next year.", "ex": "That's my challenge for next year.", "note": "締めの一文。ACT の最後に足すと、評価基準『自分で話を切り上げる』に合う。"}], "notes": ["教材は HTML（Bizmate資料/Level-1-Rank-E/lesson-17/index.html）。SEE の青字の型は What I'm doing now is ／ I have some experience in ／ I haven't ~ yet ／ I'd like to try の4つで、順番は「次の目標 → 今の状況 → 来年の挑戦」です。1段落目の To become one, I need to gain experience in ~ は青字ではありませんが、ノートでは赤字・赤下線で押さえてあります。", "ACT（海外の水産会社）の文法①: one は「a ＋ 名詞」をくり返さずに指す語なので、I'd like to work for a foreign seafood company. のあとの To become one は「会社になるためには」と読めてしまいます。To do that, I need to ~ にするか、1文目を I'd like to be a researcher at a foreign seafood company in the future. のように「人」にすると To become one がそのまま使えます。", "ACT（海外の水産会社）の文法②: gain experience in studying abroad は「留学という分野の経験」と聞こえるので、gain experience by studying abroad（留学して経験を積む）のほうが自然です（アニメーターの ACT はこの形）。sci-paper は話し言葉ではあまり使わないので、a research paper（論文）が伝わりやすいです。", "ACT（海外の水産会社）の2段落目には SEE の型 I haven't ~ yet がありません。But I haven't studied abroad yet. を足すと型どおりになります（今の But I'd like to learn more about ~ はそのあとに続けられます）。ACT はノートのまま写し、But のあとの点（But.）だけ取りました。", "ACT（アニメーター）は、ノートとは別にチャットでいただいた英文のまま載せました。大きな文法ミスはなく、SEE の4つの型がすべて入っています。drawing figures は figure drawing（人物デッサン）とも言い、What I'm doing now is practicing figure drawing, especially the human figure. とも言えます。", "TRY はノートに答えが無かったので、ご依頼どおり教材の例（Hana）と同じ形で、Eric・Kim の資料（チェックあり＝経験あり／チェックなし＝まだ）から作りました。Kim の答えにはノートの赤字 I haven't dealt with ~ yet を入れています。教材 TRY 後半の4つの質問（今の仕事／次の目標／必要な経験／今年挑戦したいこと）は、ACT のどちらのパターンでも答えられます。", "ノート左の「knowledge は数えない」: knowledge は数えない名詞なので a knowledge・knowledges とはしません。ACT の that knowledge and experience は正しい形です。", "ACT は 海外の水産会社 約99語（話して約46秒）・アニメーター 約95語（約44秒）です。どちらも締めのひと言が無いので、最後にテーマの That's my challenge for next year. を足すと、評価基準『自分で話を切り上げる』に合います。"], "audio": {"I'd like to be an HR specialist in the future. To become one, I need to gain experience in hiring and training.": "audio_1-E-17_予習/22ae7dece457.mp3", "What I'm doing now is interviewing job applicants and managing employee records as an HR staff member. I have some experience in hiring. But I haven't dealt with training yet.": "audio_1-E-17_予習/13526ac61cd4.mp3", "So I'd like to try planning a training program for new employees next year.": "audio_1-E-17_予習/a975f181abf2.mp3", "To become one, I need to ~": "audio_1-E-17_予習/78922b5c79f8.mp3", "gain experience in ~": "audio_1-E-17_予習/a37ddddebb10.mp3", "What I'm doing now is ~": "audio_1-E-17_予習/7e1adc00d855.mp3", "I have some experience in ~": "audio_1-E-17_予習/34c20f17088e.mp3", "I haven't dealt with ~ yet": "audio_1-E-17_予習/c5a28ac1776e.mp3", "I'd like to try ~ing": "audio_1-E-17_予習/59e356e05474.mp3", "My long-term goal is to work as an animator abroad.": "audio_1-E-17_予習/1f1d9081fca8.mp3", "I'd like to step out of my comfort zone.": "audio_1-E-17_予習/72a909bb0556.mp3", "I'm planning to apply to an animation school next year.": "audio_1-E-17_予習/6a59a4af4b5c.mp3", "Studying abroad will be a big step for my career.": "audio_1-E-17_予習/c8282ccc21b6.mp3", "That's my challenge for next year.": "audio_1-E-17_予習/7c6c8ed743cd.mp3", "I'd like to be a project owner in the future. To become one, I need to gain experience in planning projects and taking leadership. What I'm doing now is handling tasks as a project member. I have some experience in planning, but I haven't experienced taking leadership yet. So I'd like to try leading a small team next year.": "audio_1-E-17_予習/669379ee2bbb.mp3", "I'd like to be a senior engineer in the future. To become one, I need to gain knowledge of our software service and experience in leading a team. What I'm doing now is writing code as an engineer. I have some knowledge of our software service, but I haven't led a team yet. So I'd like to try leading a small development team next year.": "audio_1-E-17_予習/ceb8e5f14047.mp3", "I'd like to be a sales director in the future. To become one, I need to gain experience in managing teams to reach sales targets and planning budgets. What I'm doing now is managing two sales teams as a sales manager. I have some experience in managing teams to reach sales targets, but I haven't dealt with planning budgets yet. So I'd like to try planning a budget for my team next year.": "audio_1-E-17_予習/598f64ba3da1.mp3", "I'd like to work for a foreign seafood company in the future. To become one, I need to gain experience in studying abroad.": "audio_1-E-17_予習/678c7d82ad83.mp3", "What I'm doing now is writing a sci-paper that explains fish habitats in rivers in Hokkaido. I have some experience in collecting data and conducting experiments. But I'd like to learn more about how researchers in other countries study fish habitats and how they think about them.": "audio_1-E-17_予習/5dc7d623c638.mp3", "So I'd like to try studying abroad next year. I'd like to learn from those researchers. And I will make use of that knowledge and experience in my research.": "audio_1-E-17_予習/1643b6d022a5.mp3", "I'd like to be an animator and work abroad in the future. To become one, I need to gain experience by studying abroad.": "audio_1-E-17_予習/db884cfa68bb.mp3", "What I'm doing now is drawing figures, especially the human figure. I'm also creating some short animations in order to build up my portfolio. I have some experience creating animations that focus on body mechanics. But I haven't tried using facial expressions to show how a character feels yet. I haven't lived abroad either.": "audio_1-E-17_予習/0e97dfa08899.mp3", "So I'd like to try studying abroad next year. I'd like to learn both animation and practical English.": "audio_1-E-17_予習/bddbfc35e1bc.mp3"}};
 const KEY = "bizprep_" + D.lesson;
@@ -195,6 +254,9 @@ const plain = s => String(s ?? "").replace(/\*/g, "");
 // 🔊 は英文の開閉と別のボタン（押しても表示状態は変わらない）
 const say = (t, label = "") => `<button type="button" class="say" data-say="${esc(plain(t))}" aria-label="${label ? esc(label) + "を" : "英文を"}読み上げ"><span aria-hidden="true">🔊</span>${label ? `<span class="sl">読み上げ</span>` : ""}</button>`;
 const en = text => `<div class="en s0" role="button" tabindex="0" aria-expanded="false"><span class="hint">タップで英語</span><span class="txt">${md(text)}</span></div>`;
+// 英語表現ノート（表現メモ）へ移動するボタン（D.move のときだけ。/bizmate-prep-draft）。日本語はこのページの訳のまま送る
+const MV = !!D.move;
+const mvBtn = (ja, e, kind) => MV && ja && e ? `<button type="button" class="mv" data-ja="${esc(plain(ja))}" data-en="${esc(plain(e))}" data-kind="${esc(kind)}" aria-pressed="false"></button>` : "";
 
 const talks = D.talks || [];
 const T = D.try || {}, hasTry = !!(T.items?.length || T.vocab?.length);
@@ -258,12 +320,15 @@ if (hasTry) {
 // ACT: 段落（区分）ごとに、日本語のすぐ横／下に対応する英文。🔊は段落の通し文（読み上げ単位は従来どおり）
 if (talks.length) {
   h += `<section class="sec" id="act" aria-labelledby="h-act"><h2 id="h-act"><span class="k">ACT</span> — 話す文${talks.length === 1 ? `<span class="tag">${esc(talks[0].name)}</span>` : ""}</h2>`;
+  if (MV) h += `<p class="lead">各文の「この表現を英語表現ノートへ移動する」を押すと、英語表現ノート（表現メモ）の未清書メモに入ります。「清書して」で清書されます（日本語はこのページの訳のまま）。</p>`;
   if (talks.length > 1) h += `<div class="talk-tabs" role="group" aria-label="内容">${talks.map((t, i) => `<button type="button" class="chip tabBtn" data-i="${i}" aria-pressed="false">${esc(t.name)}</button>`).join("")}</div>`;
   talks.forEach((t, ti) => {
     h += `<div class="talk" data-i="${ti}">${t.scene ? `<p class="scene">場面: ${md(t.scene)}</p>` : ""}`;
     t.sections.forEach(s => {
       h += `<div class="blk"><div class="blk-head"><h3>${esc(s.heading || "")}</h3>${say(s.lines.map(l => l.en).join(" "), s.heading || "この段落")}</div>`;
-      s.lines.forEach(l => h += `<div class="pair"><p class="ja">${md(l.ja)}</p>${en(l.en)}</div>`);
+      s.lines.forEach(l => h += MV
+        ? `<div class="pair"><p class="ja">${md(l.ja)}</p><div class="en-col">${en(l.en)}${mvBtn(l.ja, l.en, "ACT")}</div></div>`
+        : `<div class="pair"><p class="ja">${md(l.ja)}</p>${en(l.en)}</div>`);
       h += `</div>`;
     });
     // 話す長さの目安（1分 ≒ 130語）
@@ -282,11 +347,11 @@ if (hasAlts) {
 }
 // 今回覚えたい英語表現
 if (hasPh) {
-  h += `<section class="sec" id="phSec" aria-labelledby="h-ph"><h2 id="h-ph">今回覚えたい英語表現</h2><p class="lead">日本語を見て英語を言ってみる → タップで確認。言えたら「覚えた」。</p>`;
-  const srcCls = t => t === "ノート" ? "src-note" : t === "テーマ" ? "src-theme" : "";
+  h += `<section class="sec" id="phSec" aria-labelledby="h-ph"><h2 id="h-ph">今回覚えたい英語表現</h2><p class="lead">日本語を見て英語を言ってみる → タップで確認。言えたら「覚えた」。${MV ? "例文も「この表現を英語表現ノートへ移動する」で英語表現ノートに入れられます（日本語は訳のまま）。" : ""}</p>`;
+  const srcCls = t => t === "ノート" || t === "下書き" ? "src-note" : t === "テーマ" ? "src-theme" : t === "SEE" ? "src-see" : t === "直し" ? "src-fix" : "";
   const tags = new Set(D.phrases.map(p => p.tag));
-  if (tags.has("ノート") || tags.has("テーマ"))
-    h += `<div class="legend">${tags.has("ノート") ? `<span><i style="background:var(--src-note)"></i>ノート＝授業ノートの赤字</span>` : ""}${tags.has("テーマ") ? `<span><i style="background:var(--src-theme)"></i>テーマ＝Claudeが考えたテーマの表現</span>` : ""}</div>`;
+  if (["ノート", "下書き", "テーマ", "SEE", "直し"].some(t => tags.has(t)))
+    h += `<div class="legend">${tags.has("SEE") ? `<span><i style="background:var(--src-see)"></i>SEE＝教材SEEの青字（型）</span>` : ""}${tags.has("直し") ? `<span><i style="background:var(--src-fix)"></i>直し＝ACTで大きく直したところ</span>` : ""}${tags.has("ノート") ? `<span><i style="background:var(--src-note)"></i>ノート＝授業ノートの赤字</span>` : ""}${tags.has("下書き") ? `<span><i style="background:var(--src-note)"></i>下書き＝下書きで分からなかったところ</span>` : ""}${tags.has("テーマ") ? `<span><i style="background:var(--src-theme)"></i>テーマ＝Claudeが考えたテーマの表現</span>` : ""}</div>`;
   h += `<div class="phtools"><button type="button" class="chip" id="hideDoneBtn" aria-pressed="false">覚えたものを隠す</button><span class="count" id="phCount" aria-live="polite"></span></div><div class="phlist">`;
   D.phrases.forEach((p, i) => {
     h += `<article class="ph ${srcCls(p.tag)}" data-i="${i}"><div class="ph-head">${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}<p class="ja">${md(p.ja)}</p><button type="button" class="done" aria-pressed="false">覚えた</button></div>`;
@@ -295,6 +360,7 @@ if (hasPh) {
       h += `<div class="ph-sub">`;
       if (p.note) h += `<p class="note">💡 ${md(p.note)}</p>`;
       if (p.ex) h += `<p class="ex">例: ${md(p.ex)}</p>`;
+      if (p.ex && p.ex_ja) h += `<p class="ex-ja">訳: ${md(p.ex_ja)}</p>${mvBtn(p.ex_ja, p.ex, "覚えたい表現")}`;
       h += `</div>`;
     }
     h += `</article>`;
@@ -347,6 +413,7 @@ const syncMode = () => {
 const toggleEn = b => { setState(b, b.classList.contains("s0") ? 2 : 0); syncMode(); };
 document.addEventListener("click", e => {
   const sb = e.target.closest(".say"); if (sb){ e.stopPropagation(); if (sb === curBtn) stopAudio(); else speak(sb.dataset.say, sb); return; }
+  const mb = e.target.closest(".mv"); if (mb){ toggleMove(mb); return; }
   const b = e.target.closest(".en");
   if (b){ if (b.classList.contains("s2") && String(getSelection()).trim()) return; toggleEn(b); } // 文字を選択中は閉じない
 });
@@ -382,6 +449,71 @@ if (phSec) {
   const hdb = document.getElementById("hideDoneBtn");
   hdb.onclick = () => { const on = !phSec.classList.contains("hideDone"); phSec.classList.toggle("hideDone", on); hdb.setAttribute("aria-pressed", on ? "true" : "false"); };
   refresh();
+}
+/* 英語表現ノート（表現メモ）へ移動（D.move のときだけ）
+   表現メモ（expression-notes）とこのサイトは同じ andou0902haruka-code.github.io なので localStorage が共通。
+   押すと表現メモの未清書メモ（phraseNote_pending）に ✍️ 日本語＋英語 の形（en_mine・mode:"pair"）で入れ、
+   PendingInbox で受け箱 reviewLists/{合言葉}__phrase_inbox にも送る。「清書して」で /phrase-note-add が清書する
+   （src:"note"・srcRef:"Bizmate予習/<番号> ACT|覚えたい表現" → 💼 Bizmate。keepJa:true＝日本語は一字も変えない）。
+   移動したかどうかは bizprep_<lesson>moved {英文: 時刻}（この端末だけ）。 */
+const PN_PENDING = "phraseNote_pending";
+const normJa = s => String(s ?? "").replace(/[\s　]+/g, " ").trim().replace(/[。．、，!！?？…~〜.]+$/, "").toLowerCase();
+function pnPending(){ try{ const v = JSON.parse(localStorage.getItem(PN_PENDING) || "[]"); return Array.isArray(v) ? v : []; }catch(e){ return []; } }
+function pnSetPending(list){
+  try{ localStorage.setItem(PN_PENDING, JSON.stringify(list)); }catch(e){}
+  if (window.PendingInbox) window.PendingInbox.push("phrase_inbox", list);
+}
+const hasSync = () => { try{ const v = localStorage.getItem("aien_sync_id"); return !!v && v !== "__none__"; }catch(e){ return false; } };
+let moved = store.get("moved", {});
+const mvKey = b => b.dataset.en.trim();
+const MV_MSG = {
+  added: "英語表現ノートの未清書メモに入れました（「清書して」で清書されます）",
+  local: "英語表現ノートの未清書メモに入れました。※合言葉が未設定なので、この端末の英語表現ノートにだけ入っています",
+  already: "英語表現ノートの未清書メモにすでにあります",
+  removed: "取り消しました（英語表現ノートの未清書メモから外しました）",
+  elsewhere: "取り消しました。※清書ずみ、または別の端末で入れたものは英語表現ノート側で削除してください"
+};
+function toast(msg){
+  let el = document.getElementById("toast");
+  if (!el){ el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 3200);
+}
+function mvRefresh(){
+  document.querySelectorAll(".mv").forEach(b => {
+    const on = !!moved[mvKey(b)];
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.innerHTML = on ? `<span aria-hidden="true">✓</span>英語表現ノートへ移動ずみ（押すと取り消し）` : `<span aria-hidden="true">📝</span>この表現を英語表現ノートへ移動する`;
+  });
+}
+function toggleMove(b){
+  const ja = b.dataset.ja, k = mvKey(b), bk = (D.no || D.lesson) + "|" + k;
+  let list = pnPending(), res;
+  if (moved[k]) {
+    const n = list.length;
+    list = list.filter(p => p.bizKey !== bk);
+    res = list.length < n ? "removed" : "elsewhere";
+    if (res === "removed") pnSetPending(list);
+    delete moved[k];
+  } else {
+    const dup = list.some(p => p.bizKey === bk || normJa(p.ja) === normJa(ja));
+    if (!dup) {
+      const id = Math.max(Date.now(), ...list.map(p => (+p.id || 0) + 1));
+      list.unshift({ id, ja, en_mine: k, mode: "pair", en_rough: null, savedAt: new Date().toISOString(),
+        src: "note", srcRef: "Bizmate予習/" + (D.no || D.lesson) + " " + b.dataset.kind, keepJa: true, bizKey: bk });
+      pnSetPending(list);
+    }
+    res = dup ? "already" : hasSync() ? "added" : "local";
+    moved[k] = Date.now();
+  }
+  store.set("moved", moved);
+  mvRefresh();
+  toast(MV_MSG[res]);
+}
+if (MV) {
+  mvRefresh();
+  // 前に押したぶんが送れていなかったときのため、開いたときにこの端末の未清書メモを受け箱へ（中身が同じなら送らない）
+  if (window.PendingInbox) window.PendingInbox.push("phrase_inbox", pnPending());
 }
 // 目次: いま読んでいるセクションを示す
 const tocLinks = [...document.querySelectorAll(".toc a")];
