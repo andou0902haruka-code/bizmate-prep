@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Small Talk Topic 1 予習 — Cars</title>
+<style>
+/* 学習ノート風: 落ち着いた紙色＋青のアクセント。色はすべてここで管理 */
+:root{
+  --bg:#f4f3ef;--card:#fffefb;--ink:#1e2228;--sub:#4a515c;--faint:#6a717c;--line:#dcd9d0;--line-soft:#e9e6de;
+  --accent:#1d66a8;--accent-ink:#17599a;--accent-soft:#e7f0f8;--on-accent:#fff;
+  --hide:#eceae3;--hide-ink:#5f6672;--ok:#21754a;--ok-soft:#e5f2ea;--on-ok:#fff;
+  --src-note:#b8352a;--src-note-soft:#fbefed;--on-note:#fff;
+  --src-theme:#6a45bd;--src-theme-soft:#f3eefb;--on-theme:#fff;
+  --src-review:#1d7470;--src-review-soft:#e6f3f2;--on-review:#fff;
+  --src-see:#1d66a8;--on-see:#fff;--src-fix:#a65400;--on-fix:#fff;
+  --focus:#e08a00;--bar-h:56px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#15171b;--card:#1d2026;--ink:#e8eaed;--sub:#b4bac3;--faint:#99a0aa;--line:#353a44;--line-soft:#2a2e36;
+  --accent:#72b4ec;--accent-ink:#8cc3f2;--accent-soft:#1d2e3f;--on-accent:#0f1720;
+  --hide:#272b32;--hide-ink:#a3aab4;--ok:#57c486;--ok-soft:#1d3127;--on-ok:#0e1a13;
+  --src-note:#f0897f;--src-note-soft:#33201f;--on-note:#1a0f0e;
+  --src-theme:#b8a0f3;--src-theme-soft:#29233c;--on-theme:#150f24;
+  --src-review:#6cc9c2;--src-review-soft:#183130;--on-review:#0c1a19;
+  --src-see:#72b4ec;--on-see:#0f1720;--src-fix:#f0a35a;--on-fix:#1f1206;
+  --focus:#ffb547;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;font-size:clamp(1rem,.94rem + .3vw,1.125rem);line-height:1.75}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
+p{margin:0}
+b{color:var(--accent-ink);font-weight:700}
+
+/* ページ見出し */
+.head{padding:20px 0 12px}
+h1{font-size:1.4em;line-height:1.4;margin:0 0 6px;font-weight:700}
+.meta{color:var(--sub);font-size:.9375em;line-height:1.6;display:flex;flex-wrap:wrap;gap:2px 14px}
+.meta span{white-space:nowrap}
+.meta span+span::before{content:"｜";margin-right:14px;color:var(--line)}
+@media (max-width:599px){.meta span{white-space:normal}.meta span+span::before{display:none}.meta{flex-direction:column}}
+
+/* 固定バー: 目次（既存の見出し）＋英語の全体切り替え。1行・高さ約56px */
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px;padding:8px 16px;display:flex;align-items:center;gap:8px;min-height:var(--bar-h)}
+.toc{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc.ovf{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent)}
+.toc a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border-radius:8px;color:var(--sub);text-decoration:none;font-size:.875em;font-weight:600;white-space:nowrap}
+.toc a:hover{background:var(--hide);color:var(--ink)}
+.toc a[aria-current="true"]{color:var(--accent-ink);background:var(--accent-soft)}
+.toc .long{font-weight:500}
+@media (max-width:719px){.toc .long{display:none}.toc a{padding:0 6px}.seg button{padding:0 8px;font-size:.8125em}}
+.seg{flex:none;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;min-height:40px;padding:0 12px;font-size:.875em;font-weight:600;cursor:pointer;color:var(--sub);white-space:nowrap}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.seg .lb{display:none}
+@media (min-width:720px){.seg .lb{display:inline-flex;align-items:center;padding:0 4px 0 12px;font-size:.8125em;color:var(--faint)}}
+
+/* セクション: 見出しで大きく区切る（カードは1セクション1枚だけ） */
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px 24px;margin:20px 0;scroll-margin-top:calc(var(--bar-h) + 12px)}
+@media (max-width:599px){.sec{padding:16px 16px 20px;margin:16px 0;border-radius:10px}}
+h2{font-size:1.3em;line-height:1.4;margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid var(--line-soft);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+h2 .k{color:var(--accent-ink)}
+h3{font-size:1em;line-height:1.5;margin:0;font-weight:700}
+.lead{color:var(--sub);font-size:.9375em;margin:0 0 14px}
+.tag{display:inline-flex;align-items:center;font-size:.75rem;line-height:1;font-weight:600;padding:4px 8px;border-radius:5px;background:var(--hide);color:var(--hide-ink);white-space:nowrap;vertical-align:middle}
+h2 .tag{font-size:.8125rem}
+
+/* 読み上げボタン（英文の開閉とは別のボタン） */
+.say{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:1rem;line-height:1}
+.say:hover{border-color:var(--accent);background:var(--accent-soft)}
+.say.playing{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.say .sl{font-size:.8125rem;font-weight:600;color:var(--sub)}
+
+/* SEE: 常に表示 */
+.see-it{padding:14px 0;border-top:1px solid var(--line-soft)}
+.see-it:first-of-type{border-top:0;padding-top:4px}
+.see-it.cont{border-top:0;padding-top:0}
+.see-it h3{margin-bottom:6px;color:var(--sub)}
+.see-row{display:flex;gap:12px;align-items:flex-start}
+.see-en{flex:1;min-width:0;font-size:1.0625em;line-height:1.8;overflow-wrap:anywhere}
+.see-en .tag{margin-right:8px;vertical-align:2px}
+
+/* 英文の開閉（ACT・表現）: タップ／Enter／Spaceで 隠す⇄全文 */
+.en{flex:1;min-width:0;border-radius:8px;padding:10px 14px;background:var(--accent-soft);border:1px solid transparent;cursor:pointer;font-size:1.0625em;line-height:1.75;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;user-select:text}
+.en .txt{display:none}
+.en .hint{display:none;color:var(--hide-ink);font-size:.875rem;font-weight:600;line-height:1.75}
+.en.s2 .txt{display:inline}
+.en.s0{background:var(--hide);border:1px dashed var(--line);user-select:none}
+.en.s0 .hint{display:inline}
+.en:hover{border-color:var(--accent)}
+
+/* ACT */
+.talk-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-size:.875em;font-weight:600;color:var(--sub)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.talk{display:none}.talk.on{display:block}
+.scene{color:var(--sub);font-size:.9375em;margin:0 0 14px;padding:8px 12px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 6px 6px 0}
+.blk{padding:18px 0 4px;border-top:1px solid var(--line)}
+.blk:first-of-type{border-top:0;padding-top:2px}
+.blk-head{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.blk-head h3{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-size:1.0625em}
+.blk-head h3::before{content:"";flex:none;width:4px;height:1.1em;border-radius:2px;background:var(--accent)}
+.pair{display:grid;gap:6px;margin:0 0 16px;padding-left:12px;border-left:3px solid var(--line-soft)}
+.pair .ja{font-size:1em;line-height:1.8}
+@media (min-width:860px){.pair{grid-template-columns:1fr 1fr;gap:16px;align-items:start}.pair .ja{padding-top:10px}}
+.len{color:var(--sub);font-size:.875em;margin-top:6px;padding-top:10px;border-top:1px solid var(--line-soft)}
+
+/* TRY（任意・D.try があるときだけ）: 教材の VOCABULARY＋役の情報＋ノートに書いた自分の答え */
+.vocab{display:grid;gap:8px;margin:0 0 16px}
+@media (min-width:600px){.vocab{grid-template-columns:1fr 1fr}}
+.voc{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line-soft);border-radius:8px;min-width:0}
+.voc>div{flex:1;min-width:0}
+.voc .v-en{font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.voc .v-ja{color:var(--sub);font-size:.9375em;line-height:1.5}
+.info{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0 0 14px;padding:8px 12px;background:var(--bg);border-left:3px solid var(--line);border-radius:0 6px 6px 0;font-size:.9375em;line-height:1.6}
+.info dt{color:var(--sub);font-weight:600}
+.info dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:599px){.info{grid-template-columns:1fr}.info dd{margin-bottom:6px}}
+.try-ex{margin:0 0 16px}
+
+/* 言い換えストック */
+.tbl{width:100%;border-collapse:collapse;font-size:.9375em;table-layout:fixed}
+.tbl th,.tbl td{border-bottom:1px solid var(--line-soft);padding:8px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.tbl th{color:var(--sub);font-weight:600;font-size:.875em}
+
+/* 今回覚えたい表現: 出どころで色分け（ノート・下書き＝赤ペンの赤／テーマ＝紫／SEE＝青／直し＝オレンジ）＋タグの文字 */
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:.875em;color:var(--sub);margin:0 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.phtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px}
+.count{font-size:.9375em;font-weight:700;color:var(--ink)}
+.count .bar-mini{display:inline-block;vertical-align:middle;width:80px;height:6px;border-radius:3px;background:var(--hide);margin-left:8px;overflow:hidden}
+.count .bar-mini span{display:block;height:100%;background:var(--ok)}
+.phlist{display:grid;gap:12px}
+@media (min-width:860px){.phlist{grid-template-columns:1fr 1fr;align-items:start}}
+.ph{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:12px 14px 14px;margin:0;background:var(--card);min-width:0}
+.ph.src-note{border-left-color:var(--src-note)}
+.ph.src-theme{border-left-color:var(--src-theme)}
+.ph.src-note .tag{background:var(--src-note);color:var(--on-note)}
+.ph.src-theme .tag{background:var(--src-theme);color:var(--on-theme)}
+.ph.src-see{border-left-color:var(--src-see)}
+.ph.src-fix{border-left-color:var(--src-fix)}
+.ph.src-see .tag{background:var(--src-see);color:var(--on-see)}
+.ph.src-fix .tag{background:var(--src-fix);color:var(--on-fix)}
+.ph-head{display:flex;align-items:flex-start;gap:10px;margin:0 0 8px}
+.ph-head .tag{margin-top:5px}
+.ph-head .ja{flex:1;min-width:0;font-weight:700;font-size:1.125em;line-height:1.6;padding-top:1px;overflow-wrap:anywhere}
+.done{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--sub);font-size:.875em;font-weight:700;cursor:pointer;white-space:nowrap}
+.done:hover{border-color:var(--ok);color:var(--ok)}
+.done .box{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border:1.5px solid currentColor;border-radius:4px;font-size:.9em;line-height:1}
+.done[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
+.ph.isdone{background:var(--ok-soft)}
+.en-row{display:flex;gap:8px;align-items:flex-start}
+.ph-sub{margin-top:10px;padding-left:2px;display:grid;gap:4px}
+.ph-sub .note,.ph-sub .ex{font-size:.96875em;line-height:1.75;color:var(--sub);overflow-wrap:anywhere}
+.ph-sub .ex{color:var(--ink)}
+.hideDone .ph.isdone{display:none}
+
+/* 前回の復習: 前回のノート左下の表現（ティール） */
+.rvlist{display:grid;gap:12px}
+@media (min-width:860px){.rvlist{grid-template-columns:1fr 1fr;align-items:start}}
+.rv{border:1px solid var(--line);border-left:5px solid var(--src-review);border-radius:10px;padding:12px 14px 14px;margin:0;background:var(--card);min-width:0}
+.rv .tag{background:var(--src-review);color:var(--on-review)}
+.rv-head{display:flex;align-items:flex-start;gap:10px;margin:0 0 8px}
+.rv-head .tag{margin-top:5px}
+.rv-head .ja{flex:1;min-width:0;font-weight:700;font-size:1.125em;line-height:1.6;padding-top:1px;overflow-wrap:anywhere}
+.rv .ph-sub{margin-top:10px}
+
+/* 英語表現ノート（表現メモ）へ移動（D.move のときだけ・/bizmate-prep-draft） */
+.en-col{display:grid;gap:6px;min-width:0}
+.mv,.vmv{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:40px;max-width:100%;padding:4px 12px;border:1px dashed var(--line);border-radius:8px;background:none;color:var(--sub);font-size:.8125em;font-weight:600;line-height:1.4;text-align:left;cursor:pointer}
+.mv:hover,.vmv:hover{border-color:var(--accent);color:var(--accent-ink)}
+.mv[aria-pressed="true"],.vmv[aria-pressed="true"]{border-style:solid;border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.voc .vmv{margin-top:6px}
+/* ACTのあとの質問（D.qa があるときだけ・/bizmate-prep-draft）: 講師の質問（英語は常に表示）＋答えの例（ACTと同じ日英ペア） */
+.qa .q-ja{color:var(--sub);font-size:.9375em;margin:-6px 0 8px}
+.qa .qa-q{margin:0 0 14px}
+.qa .a-head{margin:6px 0 10px}
+.qa .a-head .lb{flex:1;font-size:.875em;font-weight:700;color:var(--sub)}
+.ph-sub .ex-ja{font-size:.96875em;line-height:1.75;color:var(--sub);overflow-wrap:anywhere}
+/* Other programs（/bizmate-other-draft）: Biz tip・SEEの太字の単語（意味＋英語の説明）・TRYの質問ごとの自分の答え・ACTの引用。どれもキーがある回だけ出る */
+.en-col .en-row{min-width:0}
+.swlist{display:grid;gap:10px}
+@media (min-width:860px){.swlist{grid-template-columns:1fr 1fr;align-items:start}}
+.sw{display:grid;gap:6px;padding:10px 12px 12px;border:1px solid var(--line-soft);border-radius:10px;min-width:0}
+.sw-top{display:flex;align-items:center;gap:10px}
+.sw-top .v-en{flex:1;min-width:0;font-weight:700;font-size:1.0625em;line-height:1.5;overflow-wrap:anywhere}
+.sw .v-ja{color:var(--sub);font-size:.9375em;line-height:1.6}
+.sw-def{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;background:var(--bg);border-radius:8px}
+.sw-def p{flex:1;min-width:0;font-size:.96875em;line-height:1.7;overflow-wrap:anywhere}
+.tpart+.tpart{margin-top:18px;padding-top:14px;border-top:2px solid var(--line)}
+.tp-h{font-size:1.0625em;margin:0 0 6px;color:var(--accent-ink)}
+.quote{margin:0 0 16px;padding:12px 14px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0}
+.quote blockquote{margin:0}
+.quote .by{color:var(--sub);font-size:.875em;margin-top:4px;text-align:right}
+.quote .q-ja{color:var(--sub);font-size:.9375em;line-height:1.7;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);z-index:30;width:max-content;max-width:calc(100% - 32px);padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:.875em;line-height:1.6;box-shadow:0 4px 16px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* メモ */
+.memo{margin:0;padding-left:1.4em}
+.memo li{margin:0 0 10px;line-height:1.8}
+.memo li::marker{color:var(--faint)}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<style>
+.lnav{max-width:880px;margin:0 auto;padding:10px 16px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.875em;color:var(--sub)}
+.lnav label{font-weight:600}
+.lnav select{font:inherit;min-height:40px;max-width:100%;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.lnav .new{color:var(--accent-ink);font-weight:700}
+.lnav .pgs{flex:none;display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.lnav .pg{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;font-weight:700;color:var(--sub);text-decoration:none;white-space:nowrap}
+.lnav .pg+.pg{border-left:1px solid var(--line)}
+.lnav .pg[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
+.lnav a.pg:hover{background:var(--accent-soft);color:var(--accent-ink)}
+.lnav .pgs+label{margin-left:6px}
+@media (max-width:599px){.lnav .pgs{flex:1 1 100%}.lnav .pg{flex:1;justify-content:center;padding:0 8px}.lnav .pgs+label{margin-left:0}}
+</style>
+</head>
+<body>
+<nav class="lnav" aria-label="レッスン切り替え"><div class="pgs" role="group" aria-label="プログラム"><a class="pg" href="1-E-20.html">Bizmate program</a><span class="pg" aria-current="page">Other programs</span></div><label for="lsel">レッスン</label><select id="lsel" onchange="location.href=this.value"><optgroup label="Small Talk Level 1"><option value="1-D-07_予習.html">ST1-02（最新） — 旅行について話す（日本の観光地・旅の好み）＋引用への意見</option><option value="ST1-01.html" selected>ST1-01 — 車について話す（自分の車・日本の車事情）＋引用への意見</option></optgroup></select><a href="1-D-07_予習.html">最新のレッスンへ</a></nav>
+<div class="wrap" id="app"></div>
+<script>
+/* INBOX:JS:BEGIN */
+/* 未清書メモの受け箱（表現メモ・英単語ノート共通）。正本は .claude/skills_assets/auto-polish/inbox.js → inject.py で配る。
+   setPending() のたびに PendingInbox.push(名前, 一覧) を呼ぶと、この端末の未清書メモを丸ごと
+   reviewLists/{合言葉}__<名前> の dev_<端末ID> に書く（端末ごとに別の欄なので、iPhoneとPCで消し合わない）。
+   Mac の週1回の自動清書（weekly_polish.py）がこれを読み、清書ずみのものは次に開いたとき各端末の一覧から消える。
+   合言葉が無い端末・fetch が無い環境（テストのvm）では何もしない。送れなかったときは次に開いたとき送り直す。 */
+(function (G) {
+  if (G.PendingInbox) return;
+  var KEY = 'AIzaSyASWojYpZ3KJBYG9V30Y4BmplUFORYOelw';
+  var BASE = 'https://firestore.googleapis.com/v1/projects/ai-english-review/databases/(default)/documents/reviewLists/';
+  var timers = {};
+  function ls(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {}
+    return null;
+  }
+  function sid() { var v = ls('aien_sync_id'); return (v && v !== '__none__') ? v : null; }
+  function dev() {
+    var v = ls('aien_dev_id');
+    if (!v) { v = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); ls('aien_dev_id', v); }
+    return v;
+  }
+  function push(name, list) {
+    if (typeof fetch !== 'function') return;
+    var id = sid();
+    if (!id) return;
+    var json = JSON.stringify(list || []);
+    var sentKey = 'inbox_sent_' + name, mark = id + '|' + json;
+    if (ls(sentKey) === mark) return;   /* 送った中身と同じなら送らない */
+    clearTimeout(timers[name]);
+    timers[name] = setTimeout(function () {
+      var d = dev(), f = 'dev_' + d, a = 'at_' + d, body = { fields: {} };
+      body.fields[f] = { stringValue: json };
+      body.fields[a] = { timestampValue: new Date().toISOString() };
+      fetch(BASE + encodeURIComponent(id + '__' + name) + '?updateMask.fieldPaths=' + f
+        + '&updateMask.fieldPaths=' + a + '&key=' + KEY, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+      }).then(function (r) { if (r.ok) ls(sentKey, mark); }).catch(function () {});
+    }, 800);
+  }
+  G.PendingInbox = { push: push };
+})(typeof window !== 'undefined' ? window : this);
+/* INBOX:JS:END */
+</script>
+<script>
+const D = {"title": "Small Talk Topic 1 予習 — Cars", "lesson": "Bizmates Small Talk Level 1 Topic 1", "theme": "車について話す（自分の車・日本の車事情）＋引用への意見", "date": "2026-12-18", "program": "other", "course": "Small Talk Level 1", "move": true, "biztip": {"lead": "When someone is speaking too fast, you can say:", "lead_ja": "相手の話が速すぎるときは、こう言えます。", "items": [{"ja": "もう少しゆっくり話してもらえますか？", "en": "Can you speak more slowly please?"}, {"ja": "ゆっくりお願いします。", "en": "Please slow down."}, {"ja": "（私には）話すのが速すぎます。", "en": "You are speaking too fast for me."}]}, "see_lead": "Do you know these words and phrases related to cars?", "see": [{"en": "1. The used car that Tim bought is a **lemon**. It has so many problems."}, {"en": "2. Can I **ride shotgun**? I hate sitting in the backseat."}, {"en": "3. I'm going **cruising** in my new car. Do you want to come?"}, {"en": "4. The engine isn't perfect yet. It still needs some **fine-tuning**."}], "see_words": [{"en": "lemon", "ja": "欠陥車、問題ばかりの車（不良品）", "def": "A lemon is a car that has a lot of problems and often breaks down.", "ex": "The used car that Tim bought is a lemon. It has so many problems."}, {"en": "ride shotgun", "ja": "（車の）助手席に乗る", "def": "To ride shotgun means to sit in the front seat, next to the driver.", "ex": "Can I ride shotgun? I hate sitting in the backseat."}, {"en": "cruising", "ja": "（車で）気ままに走ること、ドライブ（go cruising＝ドライブに出かける）", "def": "Cruising means driving around slowly just for fun, without going anywhere special.", "ex": "I'm going cruising in my new car. Do you want to come?"}, {"en": "fine-tuning", "ja": "微調整", "def": "Fine-tuning means making small changes to something so that it works perfectly.", "ex": "The engine isn't perfect yet. It still needs some fine-tuning."}], "try": {"lead": "Let's talk about cars. 前半は講師が質問してあなたが答える、後半は役を交代してあなたが質問して意見を言う。答えは下書きの順番・言い方をなるべく残して直したもの（直したところは一番下のメモ）。", "parts": [{"heading": "講師が質問 → あなたが答える", "lead": "Let the trainer take the lead in asking you questions. 質問を聞いて（🔊）、日本語を見て答えを言ってみる → タップで確認。", "items": [{"q": "What kind of car do you have or would you like to have?", "q_ja": "どんな車を持っていますか？ または、どんな車がほしいですか？", "lines": [{"ja": "私は緑色の小さな車を持っていて、ダイハツのキャストという車です。", "en": "I have a green compact car that is called the Daihatsu Cast."}, {"ja": "そして、いつかはマクラーレンのような、もっと速く走れるスポーツカーがほしいです。", "en": "And someday, I would like to have a sports car like a McLaren that can go much faster."}, {"ja": "というのも、私の車は、人がたくさん乗っていると速く走れるだけの動力がないからです。", "en": "**That's because** my car doesn't have **enough power** to move fast when there are many people in the car."}]}, {"q": "Is it expensive to have a car in your country?", "q_ja": "あなたの国では、車を持つのはお金がかかりますか？", "lines": [{"ja": "はい、日本で車を持つのはお金がかかります。", "en": "Yes, it is expensive to have a car in Japan."}, {"ja": "毎月、駐車場代を払わなければなりません。", "en": "You need to **pay for a parking space** every month."}, {"ja": "つまり、維持費だけでかなりかかるんです。", "en": "That means **just keeping** a car **costs a lot** of money."}]}, {"q": "How dangerous is driving in your country?", "q_ja": "あなたの国では、運転はどのくらい危険ですか？", "lines": [{"ja": "どのくらい危険かは、地域によると思います。", "en": "I think how dangerous it is depends on the area."}, {"ja": "たとえば東京は、車が多いのに道が狭いので、運転が難しいです。", "en": "For instance, in Tokyo, there are a lot of cars but the streets are narrow, so driving is difficult."}, {"ja": "でも北海道は、道がとても広くて快適に運転できるので、運転しやすいです。", "en": "However, Hokkaido **is easy to drive in** because the roads are so wide that you can drive comfortably."}]}, {"q": "Are the driving laws really strict in your country?", "q_ja": "あなたの国の交通ルール（法律）は、とても厳しいですか？", "lines": [{"ja": "はい、そう思います。", "en": "Yes, I think so."}, {"ja": "ほかの国の法律はよく知りませんが、日本の交通ルールはほかの国より厳しいと思います。", "en": "I don't know much about other countries' laws, but I think Japanese **driving laws** are **stricter than** those in other countries."}, {"ja": "日本では、時速120キロより速く運転してはいけません。", "en": "In Japan, we can't drive **faster than** 120 **kilometers an hour**."}, {"ja": "それに、言うまでもなく、お酒を飲んだあとの運転は許されていません。", "en": "Also, needless to say, **driving after drinking** alcohol is not allowed."}]}]}, {"heading": "役を交代 → あなたが質問して意見を言う", "lead": "Now you take the lead in asking questions and giving your opinion. 見出しの質問（🔊）を講師に聞いてから、自分の意見を言う。", "items": [{"q": "Do you have a car?", "q_ja": "車を持っていますか？", "lines": [{"ja": "車は好きですか？", "en": "Do you like cars?"}, {"ja": "私は、車にはそこまで興味がありません。", "en": "I'm **not especially interested in** cars."}]}, {"q": "What types of cars are popular in your country?", "q_ja": "あなたの国では、どんな車が人気ですか？", "lines": [{"ja": "日本でいちばん有名な車の一つは、トヨタのプリウスです。", "en": "One of the most famous cars in Japan is the Toyota Prius."}, {"ja": "燃費がとてもいいことでよく知られています。", "en": "It's well known for its excellent fuel efficiency."}, {"ja": "トヨタのアルファードも、広くて快適なので、大家族の人たちに人気があります。", "en": "The Toyota Alphard is also popular among people with large families because it's spacious and comfortable."}, {"ja": "あなたの国では、トヨタの車は人気がありますか？", "en": "Are Toyota cars **popular in** your country?"}]}, {"q": "How much is gas in your country?", "q_ja": "あなたの国では、ガソリンはいくらですか？", "lines": [{"ja": "日本では、ガソリン代が上がっています。", "en": "In Japan, **gas prices** are on the rise."}, {"ja": "最近はガソリンがとても高いので、買うのをためらう人がたくさんいます。", "en": "Nowadays, gas is so expensive that many people **hesitate to** buy it."}]}, {"q": "How have cars made the world a better place? A worse place?", "q_ja": "車は世界をどのようによくしましたか？ 悪くしましたか？", "lines": [{"ja": "車は私たちの生活をもっと便利にしたと思います。", "en": "I think cars have made our lives more convenient."}, {"ja": "どこへでも楽に行けます。", "en": "We can go anywhere easily."}, {"ja": "でも、車は環境に悪い影響を与えます。", "en": "However, cars have a bad effect on the environment."}, {"ja": "車から出る二酸化炭素は、深刻な大気汚染や地球温暖化につながるかもしれません。", "en": "The **carbon dioxide** emissions from cars might lead to serious air pollution and global warming."}, {"ja": "この問題を解決するには、石油から、バイオマスエネルギーのような再生可能エネルギーに切り替える必要があります。", "en": "To **solve this problem**, we need to switch from **oil** to **renewable energy** such as biomass energy."}]}]}]}, "quote": {"lead": "What are your thoughts about this quote?（この引用について、どう思いますか？）", "en": "A relationship with no trust is like a car with no gas. You can stay in it all you want but it won't go anywhere.", "by": "Unknown author", "ja": "信頼のない関係は、ガソリンのない車のようなもの。好きなだけ乗っていられるけれど、どこにも進まない。"}, "talks": [{"name": "引用への意見", "sections": [{"heading": "What the quote means", "lines": [{"ja": "これは、関係が深まるには信頼が必要だ、という意味です。", "en": "It means that trust is necessary for a relationship to grow."}, {"ja": "信頼がなければ、どんなに長く一緒にいても、関係はよくなりません。", "en": "Without trust, your relationship won't get better, no matter how long you stay together."}]}]}], "qa": [{"q": "Do you agree with this quote?", "q_ja": "この引用に賛成ですか？", "a": [{"ja": "はい、賛成です。", "en": "Yes, I agree with it."}, {"ja": "どんな関係でも、信頼は大切だと思います。", "en": "I think trust is important in any relationship."}, {"ja": "たとえば、信頼できない人とは親友になれません。", "en": "For example, I can't be close friends with someone I can't trust."}]}, {"q": "Why do you think the author compared a relationship to a car?", "q_ja": "なぜ作者は、関係を車にたとえたと思いますか？", "a": [{"ja": "車が動くにはガソリンが必要で、関係が深まるには信頼が必要だからです。", "en": "Because a car needs gas to move, and a relationship needs trust to grow."}, {"ja": "誰にでも分かりやすいたとえだと思います。", "en": "I think it's an example that everyone can understand easily."}]}, {"q": "How do you build trust with other people?", "q_ja": "人とはどうやって信頼関係を築きますか？", "a": [{"ja": "約束を守るようにしています。", "en": "I try to keep my promises."}, {"ja": "時間を守るような小さなことも大切だと思います。", "en": "I think small things like being on time are also important."}]}], "phrases": [{"tag": "直し", "ja": "（前の文を受けて）それは〜だからです", "en": "**That's because** ~", "note": "元: Because my car don't have ... → Because だけで文を始めると、文が途中で切れたように聞こえる。前の文の理由を言うときは That's because ~。", "ex": "I go to bed early on Sundays. That's because I have an early class on Monday.", "ex_ja": "日曜日は早く寝ます。月曜日の朝早くに授業があるからです。"}, {"tag": "直し", "ja": "（毎月）駐車場代を払う", "en": "**pay for a parking space** (every month)", "note": "元: it needs parking lot per month → 人を主語にして You need to pay for ~。1台分の駐車場は parking space（parking lot は駐車場全体）。", "ex": "In Tokyo, you have to pay a lot for a parking space.", "ex_ja": "東京では、駐車場にたくさんお金を払わなければなりません。"}, {"tag": "直し", "ja": "（場所が）運転しやすい", "en": "~ **is easy to drive in**", "note": "元: Hokkaido is easy to drive → 場所が主語のときは in が残る（drive in Hokkaido の in）。live in・walk around in も同じ形。", "ex": "This town is easy to live in.", "ex_ja": "この町は住みやすいです。"}, {"tag": "直し", "ja": "日本の交通ルール（法律）は〜より厳しい", "en": "Japanese **driving laws** are **stricter than** ~", "note": "元: japanese driving rows is more strict → row（列）ではなく law（法律）。L の音で言う。主語が laws なので are、strict は stricter が自然。", "ex": "School rules in Japan are stricter than in many other countries.", "ex_ja": "日本の校則は、ほかの多くの国より厳しいです。"}, {"tag": "直し", "ja": "時速〜キロより速く", "en": "**faster than** 120 **kilometers an hour**", "note": "元: drive in more than 120km → 速さは faster than ~ kilometers an hour（per hour）。km だけだと距離に聞こえる。", "ex": "The speed limit on this road is 50 kilometers an hour.", "ex_ja": "この道路の制限速度は時速50キロです。"}, {"tag": "直し", "ja": "お酒を飲んだあとの運転（飲酒運転）", "en": "**driving after drinking** (alcohol)", "note": "元: driving with drinking alcohol → with だと「飲みながら運転」に聞こえる。飲酒運転は1語で drunk driving とも言う。", "ex": "Driving after drinking even a little is against the law.", "ex_ja": "少しでもお酒を飲んだあとに運転するのは、法律違反です。"}, {"tag": "直し", "ja": "（場所）で人気がある／（人）に人気がある", "en": "**popular in** ~（場所）/ **popular with** ~（人）", "note": "元: popular with your country → 国・場所は in、人は with。", "ex": "Ramen is popular in Japan, especially with students.", "ex_ja": "ラーメンは日本で、特に学生に人気があります。"}, {"tag": "直し", "ja": "ガソリンの値段（ガソリン代）", "en": "**gas prices** (are on the rise)", "note": "元: the gas cost → 値段は price（複数形 prices が自然）。cost は「〜にかかる費用」（the cost of living）。", "ex": "Gas prices went up again this month.", "ex_ja": "今月、ガソリン代がまた上がりました。"}, {"tag": "直し", "ja": "〜するのをためらう", "en": "**hesitate to** ~", "note": "元: hesitate buying → hesitate のあとは to＋動詞の原形。", "ex": "Some students hesitate to speak English in class.", "ex_ja": "授業で英語を話すのをためらう学生もいます。"}, {"tag": "直し", "ja": "この問題を解決する", "en": "**solve this problem**", "note": "元: To stop this problem → problem には solve（解決する）。stop は「止める」なので、問題には使わない。", "ex": "We need to work together to solve this problem.", "ex_ja": "この問題を解決するために、協力する必要があります。"}, {"tag": "下書き", "ja": "動力（パワー）が足りない", "en": "doesn't have **enough power** to ~", "note": "動力＝(engine) power。「〜するのに十分な」は enough ~ to …（strong power enough とは言わない）。", "ex": "This small car doesn't have enough power to climb steep hills.", "ex_ja": "この小さな車には、急な坂を登るだけのパワーがありません。"}, {"tag": "下書き", "ja": "維持費だけでかなりかかる", "en": "**Just keeping** a car **costs a lot**.", "note": "維持費は maintenance costs だが、話すときは「持っているだけで」＝Just keeping ~ が言いやすい。spend は人が主語（I spend money）、cost は物・ことが主語。", "ex": "Just keeping a dog costs a lot of money.", "ex_ja": "犬を飼っているだけで、かなりお金がかかります。"}, {"tag": "下書き", "ja": "車に特に強い思い入れはない、そこまで興味はない", "en": "I'm **not especially interested in** cars. / I'm **not really into** cars.", "note": "be interested in ~（〜に興味がある）。会話では not really into ~（〜にはそこまでハマっていない）も軽く言えて便利。", "ex": "I'm not really into sports, but I like watching soccer.", "ex_ja": "スポーツにはそこまで興味がないけれど、サッカーを見るのは好きです。"}, {"tag": "下書き", "ja": "二酸化炭素", "en": "**carbon dioxide** (CO2)", "note": "carbon gas とは言わない。会話では CO2（シーオーツー）でも通じる。排出は emissions（複数形）。", "ex": "Trees take in carbon dioxide from the air.", "ex_ja": "木は空気中の二酸化炭素を取り込みます。"}, {"tag": "下書き", "ja": "石油", "en": "**oil**", "note": "石油＝oil（petroleum はかたい言い方）。ガソリンは gas（gasoline）、化石燃料は fossil fuels。", "ex": "Japan imports most of its oil from other countries.", "ex_ja": "日本は石油のほとんどをほかの国から輸入しています。"}, {"tag": "下書き", "ja": "再生可能エネルギー", "en": "**renewable energy**", "note": "renewable＝再生できる（re＋new）。太陽光は solar power、風力は wind power。", "ex": "Many countries are trying to use more renewable energy.", "ex_ja": "多くの国が、再生可能エネルギーをもっと使おうとしています。"}, {"tag": "テーマ", "ja": "（人を）車で送る、乗せていく", "en": "**give** ~ **a ride**", "note": "Can you give me a ride to ~? で「〜まで乗せてくれる？」。SEE の ride shotgun（助手席に乗る）とセットで使える。", "ex": "My mom gave me a ride to the station this morning.", "ex_ja": "今朝、母が駅まで車で送ってくれました。"}, {"tag": "テーマ", "ja": "（ガソリンを）満タンにする", "en": "**fill up** (the tank)", "note": "ガソリンスタンドは gas station。店員に「満タンで」は Fill it up, please.", "ex": "I need to fill up the tank before the long drive.", "ex_ja": "長いドライブの前に、ガソリンを満タンにしないと。"}, {"tag": "テーマ", "ja": "燃費の悪い車、ガソリンを食う車", "en": "a **gas guzzler**", "note": "guzzle＝がぶ飲みする。燃費がいい車は fuel-efficient car（TRY の fuel efficiency と反対の言い方）。", "ex": "My dad's old car is a real gas guzzler.", "ex_ja": "父の古い車は、本当に燃費が悪いんです。"}], "notes": ["TRY・ACTは下書きの順番・言い方をなるべく残し、文法・語法の誤りと日本語の部分だけ直しました。大きく直したところは「今回覚えたい英語表現」の 直し（オレンジ）、日本語だったところは 下書き（赤）に入れています。", "TRY前半1: 元: a green compact car, that is calld \"daihatu cast\" → 直し: a green compact car that is called the Daihatsu Cast（コンマ＋that は使えない・綴り・車名は大文字）", "TRY前半1: 元: I would like to sports car like Mclaren that can drive much faster → 直し: I would like to have a sports car like a McLaren that can go much faster（would like to のあとに動詞 have が要る・車が速く走るは go fast）", "TRY前半1: 元: Because my car don't have strong power(動力) enough to move fast when many people in the car → 直し: That's because my car doesn't have enough power to move fast when there are many people in the car（Because だけの文 → That's because・my car は doesn't・strong power enough → enough power・when のあとに there are）", "TRY前半2: 元: it is expensive to have car in japan → 直し: it is expensive to have a car in Japan（a・大文字）", "TRY前半2: 元: it needs parking lot per month → 直し: You need to pay for a parking space every month（人を主語に・1台分は parking space・per month より every month が話し言葉）", "TRY前半2: 元: that means only keeoing it spend much monry(維持費だけでかなりかかる) → 直し: That means just keeping a car costs a lot of money（only → just・spend → cost・綴り keeping / money）", "TRY前半3: 元: how dengarous there are depends on areas → 直し: how dangerous it is depends on the area（綴り・主語は it）", "TRY前半3: 元: there is a lot of car but narrow street, so driving cars is difficult → 直し: there are a lot of cars but the streets are narrow, so driving is difficult（cars は複数・but のあとも文の形に）", "TRY前半3: 元: Hokkaido is easy to drive because their roads is so wide → 直し: Hokkaido is easy to drive in because the roads are so wide（場所が主語なら in・roads は are）", "TRY前半4: 元: Yes? → 直し: Yes, I think so.（迷いながら「はい」と言うときは I think so を付ける）", "TRY前半4: 元: other countries row … japanese driving rows is more strict than other countries → 直し: other countries' laws … Japanese driving laws are stricter than those in other countries（row は「列」・law の L で発音・比べるのは法律どうし＝those in ~）", "TRY前半4: 元: we can't drive in more than120km → 直し: we can't drive faster than 120 kilometers an hour（速さの言い方）", "TRY前半4: 元: driving with drinking alcohol → 直し: driving after drinking alcohol（with だと「飲みながら」）", "TRY後半1: 元: Do you like care? I am not special interest in cars.(車に特に強い思い入れはない、そこまで興味はない) → 直し: Do you like cars? I'm not especially interested in cars.（綴り・be interested in の形）。教材の質問は Do you have a car? ですが、下書きどおり Do you like cars? のままにしています（どちらで聞いてもOK）", "TRY後半2: 元: Are toyota cars populer with your country? → 直し: Are Toyota cars popular in your country?（国は in・Toyota は大文字・綴り）。ほかの3文は直すところなし", "TRY後半3: 元: The gas cost is on the rise → 直し: gas prices are on the rise（値段は price）／ 元: Nawadays … many pepole hasitate buying it → 直し: Nowadays … many people hesitate to buy it（綴り・hesitate to ~）", "TRY後半4: 「We can」で切れていたので、聞いたとおり We can go anywhere easily. にしました", "TRY後半4: 元: the enverionment.the carbon gas(二酸化炭素)emission → 直し: the environment. The carbon dioxide emissions（綴り・二酸化炭素＝carbon dioxide・emissions は複数形）", "TRY後半4: 元: To stop this probrem, we needs to switch from 石油 to 再生可能エネルギー → 直し: To solve this problem, we need to switch from oil to renewable energy（problem は solve・we need）", "TRY後半4（内容の補足）: 大気汚染（air pollution）の主な原因は排気ガス（exhaust fumes）で、二酸化炭素は地球温暖化の原因。気になるなら Exhaust fumes cause air pollution, and CO2 causes global warming. と分けて言える（ページの文は下書きの内容のまま）", "役を交代するパート（後半）は、3・4 に自分で聞く質問の文がないので、見出しの質問（How much is gas in your country? など）を先に講師に聞いてから意見を言う", "ACT: 2文とも文法の誤りなし（直していません）。約30語＝15秒ほどなので、最初に I agree with this quote. と言い、自分の例（信頼できる友だち・バイトの仲間など）を1つ足すと話が広がる。「ACTのあとの質問」の答えもそのまま使える", "ACTのあとの質問の答えは例です。自分の考えと違うところは置きかえてください"], "no": "ST1-01", "audio": {"1. The used car that Tim bought is a lemon. It has so many problems.": "audio_ST1-01_予習/1a337db3cdf5.mp3", "2. Can I ride shotgun? I hate sitting in the backseat.": "audio_ST1-01_予習/69b68db3805a.mp3", "3. I'm going cruising in my new car. Do you want to come?": "audio_ST1-01_予習/29639aa19a75.mp3", "4. The engine isn't perfect yet. It still needs some fine-tuning.": "audio_ST1-01_予習/92726d5be73f.mp3", "That's because ~": "audio_ST1-01_予習/7ca7262b0d3c.mp3", "pay for a parking space (every month)": "audio_ST1-01_予習/bb7c28fb4d05.mp3", "~ is easy to drive in": "audio_ST1-01_予習/b6409b2af07a.mp3", "Japanese driving laws are stricter than ~": "audio_ST1-01_予習/10c8f7c8edb5.mp3", "faster than 120 kilometers an hour": "audio_ST1-01_予習/5ac2e9fd9850.mp3", "driving after drinking (alcohol)": "audio_ST1-01_予習/4f1cad89220e.mp3", "popular in ~（場所）/ popular with ~（人）": "audio_ST1-01_予習/284e1d997d88.mp3", "gas prices (are on the rise)": "audio_ST1-01_予習/21174b222c7d.mp3", "hesitate to ~": "audio_ST1-01_予習/665cdfca90af.mp3", "solve this problem": "audio_ST1-01_予習/0018a85077fc.mp3", "doesn't have enough power to ~": "audio_ST1-01_予習/6135b465edf4.mp3", "Just keeping a car costs a lot.": "audio_ST1-01_予習/763b9aa55479.mp3", "I'm not especially interested in cars. / I'm not really into cars.": "audio_ST1-01_予習/45806c6313c0.mp3", "carbon dioxide (CO2)": "audio_ST1-01_予習/fe82cb008ced.mp3", "oil": "audio_ST1-01_予習/a5f58c39cc52.mp3", "renewable energy": "audio_ST1-01_予習/82cea2d4d5cd.mp3", "give ~ a ride": "audio_ST1-01_予習/265e43a745ce.mp3", "fill up (the tank)": "audio_ST1-01_予習/cbf1d292ebb0.mp3", "a gas guzzler": "audio_ST1-01_予習/ba291636089e.mp3", "It means that trust is necessary for a relationship to grow. Without trust, your relationship won't get better, no matter how long you stay together.": "audio_ST1-01_予習/4aaf5b40e036.mp3", "Do you agree with this quote?": "audio_ST1-01_予習/f76dac3eadf3.mp3", "Yes, I agree with it. I think trust is important in any relationship. For example, I can't be close friends with someone I can't trust.": "audio_ST1-01_予習/ecd36423839f.mp3", "Why do you think the author compared a relationship to a car?": "audio_ST1-01_予習/e77e522fce51.mp3", "Because a car needs gas to move, and a relationship needs trust to grow. I think it's an example that everyone can understand easily.": "audio_ST1-01_予習/70c120c057ba.mp3", "How do you build trust with other people?": "audio_ST1-01_予習/c798d986b3bc.mp3", "I try to keep my promises. I think small things like being on time are also important.": "audio_ST1-01_予習/ce6e06d03d43.mp3", "Can you speak more slowly please?": "audio_ST1-01_予習/cac46581eaba.mp3", "Please slow down.": "audio_ST1-01_予習/43b876f16330.mp3", "You are speaking too fast for me.": "audio_ST1-01_予習/37bf513651bb.mp3", "lemon": "audio_ST1-01_予習/dfdd7bce2ad9.mp3", "A lemon is a car that has a lot of problems and often breaks down.": "audio_ST1-01_予習/e4c6ed49d751.mp3", "ride shotgun": "audio_ST1-01_予習/d26cc74563c3.mp3", "To ride shotgun means to sit in the front seat, next to the driver.": "audio_ST1-01_予習/97971962d0a6.mp3", "cruising": "audio_ST1-01_予習/ab92d389053a.mp3", "Cruising means driving around slowly just for fun, without going anywhere special.": "audio_ST1-01_予習/93d3da6a4648.mp3", "fine-tuning": "audio_ST1-01_予習/e82adb46c845.mp3", "Fine-tuning means making small changes to something so that it works perfectly.": "audio_ST1-01_予習/46e6f9602ce9.mp3", "What kind of car do you have or would you like to have?": "audio_ST1-01_予習/60c6e7ba378c.mp3", "I have a green compact car that is called the Daihatsu Cast. And someday, I would like to have a sports car like a McLaren that can go much faster. That's because my car doesn't have enough power to move fast when there are many people in the car.": "audio_ST1-01_予習/00e040597a6c.mp3", "Is it expensive to have a car in your country?": "audio_ST1-01_予習/b7a185d21dab.mp3", "Yes, it is expensive to have a car in Japan. You need to pay for a parking space every month. That means just keeping a car costs a lot of money.": "audio_ST1-01_予習/7a209b5ee1f3.mp3", "How dangerous is driving in your country?": "audio_ST1-01_予習/d71318252dcc.mp3", "I think how dangerous it is depends on the area. For instance, in Tokyo, there are a lot of cars but the streets are narrow, so driving is difficult. However, Hokkaido is easy to drive in because the roads are so wide that you can drive comfortably.": "audio_ST1-01_予習/e99cb89bcd2e.mp3", "Are the driving laws really strict in your country?": "audio_ST1-01_予習/afbddb501989.mp3", "Yes, I think so. I don't know much about other countries' laws, but I think Japanese driving laws are stricter than those in other countries. In Japan, we can't drive faster than 120 kilometers an hour. Also, needless to say, driving after drinking alcohol is not allowed.": "audio_ST1-01_予習/2d29bf5edfd5.mp3", "Do you have a car?": "audio_ST1-01_予習/fbc0088537d4.mp3", "Do you like cars? I'm not especially interested in cars.": "audio_ST1-01_予習/fdbef980d57f.mp3", "What types of cars are popular in your country?": "audio_ST1-01_予習/d12571f82b12.mp3", "One of the most famous cars in Japan is the Toyota Prius. It's well known for its excellent fuel efficiency. The Toyota Alphard is also popular among people with large families because it's spacious and comfortable. Are Toyota cars popular in your country?": "audio_ST1-01_予習/f2c219686819.mp3", "How much is gas in your country?": "audio_ST1-01_予習/8938eb21c473.mp3", "In Japan, gas prices are on the rise. Nowadays, gas is so expensive that many people hesitate to buy it.": "audio_ST1-01_予習/d1b184242d49.mp3", "How have cars made the world a better place? A worse place?": "audio_ST1-01_予習/0be61dbab4a4.mp3", "I think cars have made our lives more convenient. We can go anywhere easily. However, cars have a bad effect on the environment. The carbon dioxide emissions from cars might lead to serious air pollution and global warming. To solve this problem, we need to switch from oil to renewable energy such as biomass energy.": "audio_ST1-01_予習/62eec46f045e.mp3", "A relationship with no trust is like a car with no gas. You can stay in it all you want but it won't go anywhere.": "audio_ST1-01_予習/55fa4a730da3.mp3"}};
+const KEY = "bizprep_" + D.lesson;
+const store = { get(k, d){ try{ const v = localStorage.getItem(KEY + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+                set(k, v){ try{ localStorage.setItem(KEY + k, JSON.stringify(v)); }catch(e){} } };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+const plain = s => String(s ?? "").replace(/\*/g, "");
+// 🔊 は英文の開閉と別のボタン（押しても表示状態は変わらない）
+const say = (t, label = "") => `<button type="button" class="say" data-say="${esc(plain(t))}" aria-label="${label ? esc(label) + "を" : "英文を"}読み上げ"><span aria-hidden="true">🔊</span>${label ? `<span class="sl">読み上げ</span>` : ""}</button>`;
+const en = text => `<div class="en s0" role="button" tabindex="0" aria-expanded="false"><span class="hint">タップで英語</span><span class="txt">${md(text)}</span></div>`;
+// 英語表現ノート（表現メモ）へ移動するボタン（D.move のときだけ。/bizmate-prep-draft）。日本語はこのページの訳のまま送る
+const MV = !!D.move;
+// 英単語ノートへ移動するボタン（D.move のときだけ。VOCABULARY の語）。意味はこのページの訳を「だいたいの意味」として送る
+// kind: 出典の種類（無ければ VOCABULARY）。SEEの単語（/bizmate-other-draft）は英語の説明 def と教材の例文 ex も一緒に送る
+const vmvBtn = (v, kind) => MV && v.en ? `<button type="button" class="vmv" data-word="${esc(plain(v.en))}" data-ja="${esc(plain(v.ja))}"${kind ? ` data-kind="${esc(kind)}"` : ""}${v.def ? ` data-def="${esc(plain(v.def))}"` : ""}${v.ex ? ` data-ex="${esc(plain(v.ex))}"` : ""} aria-pressed="false"></button>` : "";
+const mvBtn = (ja, e, kind) => MV && ja && e ? `<button type="button" class="mv" data-ja="${esc(plain(ja))}" data-en="${esc(plain(e))}" data-kind="${esc(kind)}" aria-pressed="false"></button>` : "";
+
+const talks = D.talks || [];
+const T = D.try || {}, hasTry = !!(T.items?.length || T.vocab?.length || T.parts?.length);
+const hasQa = !!D.qa?.length;
+const hasTip = !!D.biztip?.items?.length, hasSw = !!D.see_words?.length;
+const hasRv = !!D.review?.items?.length, hasSee = !!D.see?.length, hasAlts = !!D.alts?.length, hasPh = !!D.phrases?.length, hasNotes = !!D.notes?.length;
+
+let h = `<header class="head"><h1>${esc(D.title)}</h1><div class="meta"><span>${esc(D.lesson)}</span><span>テーマ: ${esc(D.theme)}</span><span>作成日: ${esc(D.date)}</span></div></header>`;
+// 固定バー: 目次（既存の見出しをそのまま使う。狭い画面では短く）＋英語の全体切り替え
+h += `<div class="bar"><nav class="toc" aria-label="ページ内の目次">`;
+if (hasRv) h += `<a href="#review"><span class="long">前回の</span>復習</a>`;
+if (hasTip) h += `<a href="#tip">Biz tip</a>`;
+if (hasSee) h += `<a href="#see">SEE<span class="long">&nbsp;— 教材の全文</span></a>`;
+if (hasTry) h += `<a href="#try">TRY<span class="long">&nbsp;— 役になって話す</span></a>`;
+if (talks.length) h += `<a href="#act">ACT<span class="long">&nbsp;— 話す文</span></a>`;
+if (hasQa) h += `<a href="#qa"><span class="long">ACTのあとの</span>質問</a>`;
+if (hasAlts) h += `<a href="#alts">言い換え</a>`;
+if (hasPh) h += `<a href="#phSec"><span class="long">今回覚えたい英語</span>表現</a>`;
+if (hasNotes) h += `<a href="#memo">メモ</a>`;
+h += `</nav><div class="seg" role="group" aria-label="ACTと表現の英語"><span class="lb">英語</span><button type="button" class="modeBtn" data-s="0" aria-pressed="false">全部隠す</button><button type="button" class="modeBtn" data-s="2" aria-pressed="false">全部表示</button></div></div>`;
+
+// 前回の復習（ノート左下［復習］の表現。ウォームアップとしてSEEの前に置く）
+if (hasRv) {
+  const R = D.review;
+  h += `<section class="sec" id="review" aria-labelledby="h-rv"><h2 id="h-rv">前回の復習${R.from ? `<span class="tag">${esc(R.from)}</span>` : ""}</h2><p class="lead">${R.lead ? md(R.lead) : "前回の授業で習った表現。日本語を見て英語を言ってみる → タップで確認。"}</p><div class="rvlist">`;
+  R.items.forEach(p => {
+    h += `<article class="rv"><div class="rv-head"><span class="tag">復習</span><p class="ja">${md(p.ja)}</p></div><div class="en-row">${en(p.en)}${say(p.en)}</div>`;
+    if (p.note || p.ex) h += `<div class="ph-sub">${p.note ? `<p class="note">💡 ${md(p.note)}</p>` : ""}${p.ex ? `<p class="ex">例: ${md(p.ex)}</p>` : ""}</div>`;
+    h += `</article>`;
+  });
+  h += `</div></section>`;
+}
+
+// Biz tip（D.biztip があるときだけ・/bizmate-other-draft）: 教材上部の「こう言えます」。日本語を見て言ってみる → タップで英語（ACTと同じ日英ペア）
+if (hasTip) {
+  const B = D.biztip;
+  h += `<section class="sec" id="tip" aria-labelledby="h-tip"><h2 id="h-tip"><span class="k">Biz tip</span> — 授業で使える一言</h2>`;
+  if (B.lead || B.lead_ja) h += `<p class="lead">${B.lead ? `<span lang="en">${md(B.lead)}</span>` : ""}${B.lead && B.lead_ja ? "<br>" : ""}${B.lead_ja ? md(B.lead_ja) : ""}</p>`;
+  B.items.forEach(l => h += `<div class="pair"><p class="ja">${md(l.ja)}</p><div class="en-col"><div class="en-row">${en(l.en)}${say(l.en)}</div>${mvBtn(l.ja, l.en, "Biz tip")}</div></div>`);
+  h += `</section>`;
+}
+
+// SEE 全文（常に表示）
+if (hasSee) {
+  h += `<section class="sec see" id="see" aria-labelledby="h-see"><h2 id="h-see"><span class="k">SEE</span> — 教材の全文</h2>${D.see_lead ? `<p class="lead">${md(D.see_lead)}</p>` : ""}`;
+  D.see.forEach(s => {
+    h += `<div class="see-it${s.heading ? "" : " cont"}">${s.heading ? `<h3>${esc(s.heading)}</h3>` : ""}<div class="see-row"><p class="see-en">${s.speaker ? `<span class="tag">${esc(s.speaker)}</span>` : ""}${md(s.en)}</p>${say(s.en)}</div></div>`;
+  });
+  // 太字の単語（D.see_words があるときだけ・/bizmate-other-draft）: 意味＋英語での説明（常に表示）＋英単語ノートへ移動
+  if (hasSw) {
+    h += `<div class="blk"><div class="blk-head"><h3>太字の単語 — 意味と英語での説明</h3></div><p class="lead">英語の説明は🔊で聞けます。${MV ? "「この単語を英単語ノートへ移動する」で英単語ノートの未清書メモに入ります（「清書して」で単語カードになります）。" : ""}</p><div class="swlist">`;
+    D.see_words.forEach(w => h += `<div class="sw"><div class="sw-top"><p class="v-en" lang="en">${md(w.en)}</p>${say(w.en)}</div>${w.ja ? `<p class="v-ja">${md(w.ja)}</p>` : ""}${w.def ? `<div class="sw-def"><p lang="en">${md(w.def)}</p>${say(w.def)}</div>` : ""}${vmvBtn(w, "SEE")}</div>`);
+    h += `</div></div>`;
+  }
+  h += `</section>`;
+}
+
+// TRY: VOCABULARY（英日とも常に表示）→ 教材の例（常に表示）→ 役ごとの自分の答え（ACTと同じ日英ペア・英文は開閉）
+if (hasTry) {
+  const info = p => p.info?.length ? `<dl class="info">${p.info.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${md(v)}</dd>`).join("")}</dl>` : "";
+  const who = p => `${p.no ? esc(p.no) + ". " : ""}${esc(p.name || "")}${p.role ? `<span class="tag">${esc(p.role)}</span>` : ""}`;
+  h += `<section class="sec" id="try" aria-labelledby="h-try"><h2 id="h-try"><span class="k">TRY</span> — 役になって話す</h2>${T.lead ? `<p class="lead">${md(T.lead)}</p>` : ""}`;
+  if (T.vocab?.length) {
+    h += `<div class="blk"><div class="blk-head"><h3>VOCABULARY</h3></div>${T.vocab_lead ? `<p class="lead">${md(T.vocab_lead)}</p>` : ""}<div class="vocab">`;
+    T.vocab.forEach(v => h += `<div class="voc"><div><p class="v-en">${md(v.en)}</p><p class="v-ja">${md(v.ja)}</p>${vmvBtn(v)}</div>${say(v.en)}</div>`);
+    h += `</div></div>`;
+  }
+  if (T.example?.en) {
+    const x = T.example;
+    h += `<div class="blk"><div class="blk-head"><h3>例: ${who(x)}</h3>${say(x.en, "例")}</div>${info(x)}<p class="see-en try-ex">${md(x.en)}</p></div>`;
+  }
+  (T.items || []).forEach(p => {
+    h += `<div class="blk"><div class="blk-head"><h3>${who(p)}</h3>${say(p.lines.map(l => l.en).join(" "), p.name || "この答え")}</div>${info(p)}`;
+    p.lines.forEach(l => h += `<div class="pair"><p class="ja">${md(l.ja)}</p>${en(l.en)}</div>`);
+    h += `</div>`;
+  });
+  // 質問ごとの自分の答え（T.parts があるときだけ・/bizmate-other-draft の Small Talk など）:
+  // 教材の質問（英語は常に表示・🔊）→ 下書きを直した自分の答え（ACTと同じ日英ペア・英文は開閉・各文に英語表現ノートへの移動ボタン）
+  (T.parts || []).forEach(pt => {
+    h += `<div class="tpart">${pt.heading ? `<h3 class="tp-h">${md(pt.heading)}</h3>` : ""}${pt.lead ? `<p class="lead">${md(pt.lead)}</p>` : ""}`;
+    (pt.items || []).forEach((x, i) => {
+      const ls = x.lines || [];
+      h += `<div class="blk qa"><div class="blk-head"><h3>${esc(x.no ?? i + 1)}. <span lang="en">${md(x.q)}</span></h3>${say(x.q, "質問")}</div>${x.q_ja ? `<div class="qa-q"><p class="q-ja">${md(x.q_ja)}</p></div>` : ""}`;
+      if (ls.length) h += `<div class="blk-head a-head"><span class="lb">${esc(pt.a_label || "自分の答え")}</span>${say(ls.map(l => l.en).join(" "), "答え")}</div>`;
+      ls.forEach(l => h += MV
+        ? `<div class="pair"><p class="ja">${md(l.ja)}</p><div class="en-col">${en(l.en)}${mvBtn(l.ja, l.en, "TRY")}</div></div>`
+        : `<div class="pair"><p class="ja">${md(l.ja)}</p>${en(l.en)}</div>`);
+      h += `</div>`;
+    });
+    h += `</div>`;
+  });
+  h += `</section>`;
+}
+
+// ACT: 段落（区分）ごとに、日本語のすぐ横／下に対応する英文。🔊は段落の通し文（読み上げ単位は従来どおり）
+if (talks.length) {
+  h += `<section class="sec" id="act" aria-labelledby="h-act"><h2 id="h-act"><span class="k">ACT</span> — 話す文${talks.length === 1 ? `<span class="tag">${esc(talks[0].name)}</span>` : ""}</h2>`;
+  // 引用（D.quote があるときだけ・Small Talk の ACT「この引用をどう思う？」）: 英語は常に表示・🔊・訳
+  if (D.quote?.en) {
+    const Q = D.quote;
+    h += `${Q.lead ? `<p class="lead">${md(Q.lead)}</p>` : ""}<figure class="quote"><div class="see-row"><blockquote class="see-en" lang="en">“${md(Q.en)}”</blockquote>${say(Q.en)}</div>${Q.by ? `<figcaption class="by">— ${esc(Q.by)}</figcaption>` : ""}${Q.ja ? `<p class="q-ja">${md(Q.ja)}</p>` : ""}</figure>`;
+  }
+  if (MV) h += `<p class="lead">各文の「この表現を英語表現ノートへ移動する」を押すと、英語表現ノート（表現メモ）の未清書メモに入ります。「清書して」で清書されます（日本語はこのページの訳のまま）。</p>`;
+  if (talks.length > 1) h += `<div class="talk-tabs" role="group" aria-label="内容">${talks.map((t, i) => `<button type="button" class="chip tabBtn" data-i="${i}" aria-pressed="false">${esc(t.name)}</button>`).join("")}</div>`;
+  talks.forEach((t, ti) => {
+    h += `<div class="talk" data-i="${ti}">${t.scene ? `<p class="scene">場面: ${md(t.scene)}</p>` : ""}`;
+    t.sections.forEach(s => {
+      h += `<div class="blk"><div class="blk-head"><h3>${esc(s.heading || "")}</h3>${say(s.lines.map(l => l.en).join(" "), s.heading || "この段落")}</div>`;
+      s.lines.forEach(l => h += MV
+        ? `<div class="pair"><p class="ja">${md(l.ja)}</p><div class="en-col">${en(l.en)}${mvBtn(l.ja, l.en, "ACT")}</div></div>`
+        : `<div class="pair"><p class="ja">${md(l.ja)}</p>${en(l.en)}</div>`);
+      h += `</div>`;
+    });
+    // 話す長さの目安（1分 ≒ 130語）
+    const words = t.sections.flatMap(s => s.lines.map(l => plain(l.en))).join(" ").split(/\s+/).filter(Boolean).length;
+    const sec = Math.round(words / 130 * 60);
+    h += `<p class="len">約${words}語 ・ 話すと約${Math.floor(sec / 60)}分${String(sec % 60).padStart(2, "0")}秒</p>`;
+    h += `</div>`;
+  });
+  h += `</section>`;
+}
+
+// ACTのあとの質問: 講師に聞かれそうな質問（英語は常に表示・🔊）→ 答えの例（日本語のすぐ横／下に英文・開閉）
+if (hasQa) {
+  h += `<section class="sec" id="qa" aria-labelledby="h-qa"><h2 id="h-qa">ACTのあとの質問 — 講師に聞かれそうなこと</h2><p class="lead">質問を聞いて（🔊）、日本語を見て答えを言ってみる → タップで確認。${MV ? "質問と答えの各文も「この表現を英語表現ノートへ移動する」で英語表現ノートに入れられます（日本語はこのページの訳のまま）。" : ""}</p>`;
+  D.qa.forEach((x, i) => {
+    const a = x.a || [];
+    h += `<div class="blk qa"><div class="blk-head"><h3>Q${i + 1}. ${md(x.q)}</h3>${say(x.q, "質問")}</div><div class="qa-q">${x.q_ja ? `<p class="q-ja">${md(x.q_ja)}</p>` : ""}${mvBtn(x.q_ja, x.q, "講師の質問")}</div>`;
+    if (a.length) h += `<div class="blk-head a-head"><span class="lb">答えの例</span>${say(a.map(l => l.en).join(" "), "答え")}</div>`;
+    a.forEach(l => h += MV
+      ? `<div class="pair"><p class="ja">${md(l.ja)}</p><div class="en-col">${en(l.en)}${mvBtn(l.ja, l.en, "質問への答え")}</div></div>`
+      : `<div class="pair"><p class="ja">${md(l.ja)}</p>${en(l.en)}</div>`);
+    h += `</div>`;
+  });
+  h += `</section>`;
+}
+
+if (hasAlts) {
+  h += `<section class="sec" id="alts" aria-labelledby="h-alts"><h2 id="h-alts">言い換えストック</h2><table class="tbl"><tr><th>表現</th><th>別の言い方</th></tr>`;
+  D.alts.forEach(a => h += `<tr><td>${md(a.from)}</td><td>${md(a.to)}</td></tr>`);
+  h += `</table></section>`;
+}
+// 今回覚えたい英語表現
+if (hasPh) {
+  h += `<section class="sec" id="phSec" aria-labelledby="h-ph"><h2 id="h-ph">今回覚えたい英語表現</h2><p class="lead">日本語を見て英語を言ってみる → タップで確認。言えたら「覚えた」。${MV ? "例文も「この表現を英語表現ノートへ移動する」で英語表現ノートに入れられます（日本語は訳のまま）。" : ""}</p>`;
+  const srcCls = t => t === "ノート" || t === "下書き" ? "src-note" : t === "テーマ" ? "src-theme" : t === "SEE" ? "src-see" : t === "直し" ? "src-fix" : "";
+  const tags = new Set(D.phrases.map(p => p.tag));
+  if (["ノート", "下書き", "テーマ", "SEE", "直し"].some(t => tags.has(t)))
+    h += `<div class="legend">${tags.has("SEE") ? `<span><i style="background:var(--src-see)"></i>SEE＝教材SEEの青字（型）</span>` : ""}${tags.has("直し") ? `<span><i style="background:var(--src-fix)"></i>直し＝${T.parts?.length ? "TRY・ACT" : "ACT"}で大きく直したところ</span>` : ""}${tags.has("ノート") ? `<span><i style="background:var(--src-note)"></i>ノート＝授業ノートの赤字</span>` : ""}${tags.has("下書き") ? `<span><i style="background:var(--src-note)"></i>下書き＝下書きで分からなかったところ</span>` : ""}${tags.has("テーマ") ? `<span><i style="background:var(--src-theme)"></i>テーマ＝Claudeが考えたテーマの表現</span>` : ""}</div>`;
+  h += `<div class="phtools"><button type="button" class="chip" id="hideDoneBtn" aria-pressed="false">覚えたものを隠す</button><span class="count" id="phCount" aria-live="polite"></span></div><div class="phlist">`;
+  D.phrases.forEach((p, i) => {
+    h += `<article class="ph ${srcCls(p.tag)}" data-i="${i}"><div class="ph-head">${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}<p class="ja">${md(p.ja)}</p><button type="button" class="done" aria-pressed="false">覚えた</button></div>`;
+    h += `<div class="en-row">${en(p.en)}${say(p.en)}</div>`;
+    if (p.note || p.ex) {
+      h += `<div class="ph-sub">`;
+      if (p.note) h += `<p class="note">💡 ${md(p.note)}</p>`;
+      if (p.ex) h += `<p class="ex">例: ${md(p.ex)}</p>`;
+      if (p.ex && p.ex_ja) h += `<p class="ex-ja">訳: ${md(p.ex_ja)}</p>${mvBtn(p.ex_ja, p.ex, "覚えたい表現")}`;
+      h += `</div>`;
+    }
+    h += `</article>`;
+  });
+  h += `</div></section>`;
+}
+if (hasNotes) h += `<section class="sec" id="memo" aria-labelledby="h-memo"><h2 id="h-memo">メモ</h2><ul class="memo">${D.notes.map(x => `<li>${md(x)}</li>`).join("")}</ul></section>`;
+
+const app = document.getElementById("app");
+app.innerHTML = h;
+
+// 読み上げ: 事前生成mp3（edge-tts Andrew）→ 無い・読み込めないときはブラウザ読み上げ
+let curAudio = null, curBtn = null;
+const mark = b => { if (curBtn) curBtn.classList.remove("playing"); curBtn = b; if (b) b.classList.add("playing"); };
+function tts(t, btn){
+  try{
+    const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 0.95;
+    u.onend = u.onerror = () => { if (curBtn === btn) mark(null); };
+    speechSynthesis.speak(u);
+  }catch(e){ mark(null); }
+}
+function stopAudio(){
+  if (curAudio){ curAudio.pause(); curAudio = null; }
+  try{ speechSynthesis.cancel(); }catch(e){}
+  mark(null);
+}
+function speak(t, btn){
+  stopAudio();
+  mark(btn);
+  const src = (D.audio || {})[t];
+  if (!src){ tts(t, btn); return; }
+  const a = new Audio(src); curAudio = a;
+  let fell = false;
+  const fallback = () => { if (fell || curAudio !== a) return; fell = true; curAudio = null; tts(t, btn); };
+  a.onerror = fallback;
+  a.onended = () => { if (curAudio === a){ curAudio = null; mark(null); } };
+  a.play().catch(err => { if (err && err.name === "AbortError") return; fallback(); });
+}
+
+// 英文の開閉
+const enEls = [...document.querySelectorAll(".en")];
+const modeBtns = [...document.querySelectorAll(".modeBtn")];
+const setState = (el, s) => { el.classList.remove("s0", "s2"); el.classList.add("s" + s); el.setAttribute("aria-expanded", s === 2 ? "true" : "false"); };
+// 全体ボタンの選択中表示は実際の状態に合わせる（全部隠れている／全部出ている／混在＝どちらも非選択）
+const syncMode = () => {
+  const shown = enEls.filter(x => x.classList.contains("s2")).length;
+  const s = shown === 0 ? 0 : shown === enEls.length ? 2 : -1;
+  modeBtns.forEach(m => m.setAttribute("aria-pressed", +m.dataset.s === s ? "true" : "false"));
+};
+const toggleEn = b => { setState(b, b.classList.contains("s0") ? 2 : 0); syncMode(); };
+document.addEventListener("click", e => {
+  const sb = e.target.closest(".say"); if (sb){ e.stopPropagation(); if (sb === curBtn) stopAudio(); else speak(sb.dataset.say, sb); return; }
+  const mb = e.target.closest(".mv"); if (mb){ toggleMove(mb); return; }
+  const vb = e.target.closest(".vmv"); if (vb){ toggleVMove(vb); return; }
+  const b = e.target.closest(".en");
+  if (b){ if (b.classList.contains("s2") && String(getSelection()).trim()) return; toggleEn(b); } // 文字を選択中は閉じない
+});
+document.addEventListener("keydown", e => {
+  const b = e.target.closest?.(".en");
+  if (b && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); toggleEn(b); }
+});
+// 全部隠す／全部表示（復習・ACT・表現の英文が対象。SEEは常に表示）
+const setAll = s => { enEls.forEach(x => setState(x, s)); syncMode(); };
+modeBtns.forEach(m => m.onclick = () => setAll(+m.dataset.s));
+syncMode();
+// パターン切り替え
+const tabBtns = [...document.querySelectorAll(".tabBtn")];
+const showTalk = i => { document.querySelectorAll(".talk").forEach(t => t.classList.toggle("on", +t.dataset.i === i)); tabBtns.forEach(b => b.setAttribute("aria-pressed", +b.dataset.i === i ? "true" : "false")); store.set("tab", i); };
+tabBtns.forEach(b => b.onclick = () => showTalk(+b.dataset.i));
+showTalk(Math.min(store.get("tab", 0), Math.max(talks.length - 1, 0)));
+// 覚えた
+const phSec = document.getElementById("phSec");
+if (phSec) {
+  let done = store.get("done", []);
+  const refresh = () => {
+    phSec.querySelectorAll(".ph").forEach(p => {
+      const on = done.includes(+p.dataset.i);
+      p.classList.toggle("isdone", on);
+      const b = p.querySelector(".done");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.innerHTML = `<span class="box" aria-hidden="true">${on ? "✓" : ""}</span>覚えた`;
+    });
+    const n = done.filter(i => i >= 0 && i < D.phrases.length).length;
+    document.getElementById("phCount").innerHTML = `覚えた ${n} / ${D.phrases.length}<span class="bar-mini" aria-hidden="true"><span style="width:${Math.round(n / D.phrases.length * 100)}%"></span></span>`;
+  };
+  phSec.querySelectorAll(".done").forEach(btn => btn.onclick = () => { const i = +btn.closest(".ph").dataset.i; done = done.includes(i) ? done.filter(x => x !== i) : [...done, i]; store.set("done", done); refresh(); });
+  const hdb = document.getElementById("hideDoneBtn");
+  hdb.onclick = () => { const on = !phSec.classList.contains("hideDone"); phSec.classList.toggle("hideDone", on); hdb.setAttribute("aria-pressed", on ? "true" : "false"); };
+  refresh();
+}
+/* 英語表現ノート（表現メモ）へ移動（D.move のときだけ）
+   表現メモ（expression-notes）とこのサイトは同じ andou0902haruka-code.github.io なので localStorage が共通。
+   押すと表現メモの未清書メモ（phraseNote_pending）に ✍️ 日本語＋英語 の形（en_mine・mode:"pair"）で入れ、
+   PendingInbox で受け箱 reviewLists/{合言葉}__phrase_inbox にも送る。「清書して」で /phrase-note-add が清書する
+   （src:"note"・srcRef:"Bizmate予習/<番号> ACT|覚えたい表現" → 💼 Bizmate。keepJa:true＝日本語は一字も変えない）。
+   移動したかどうかは bizprep_<lesson>moved {英文: 時刻}（この端末だけ）。 */
+const PN_PENDING = "phraseNote_pending";
+const normJa = s => String(s ?? "").replace(/[\s　]+/g, " ").trim().replace(/[。．、，!！?？…~〜.]+$/, "").toLowerCase();
+function pnPending(){ try{ const v = JSON.parse(localStorage.getItem(PN_PENDING) || "[]"); return Array.isArray(v) ? v : []; }catch(e){ return []; } }
+function pnSetPending(list){
+  try{ localStorage.setItem(PN_PENDING, JSON.stringify(list)); }catch(e){}
+  if (window.PendingInbox) window.PendingInbox.push("phrase_inbox", list);
+}
+const hasSync = () => { try{ const v = localStorage.getItem("aien_sync_id"); return !!v && v !== "__none__"; }catch(e){ return false; } };
+let moved = store.get("moved", {});
+const mvKey = b => b.dataset.en.trim();
+const MV_MSG = {
+  added: "英語表現ノートの未清書メモに入れました（「清書して」で清書されます）",
+  local: "英語表現ノートの未清書メモに入れました。※合言葉が未設定なので、この端末の英語表現ノートにだけ入っています",
+  already: "英語表現ノートの未清書メモにすでにあります",
+  removed: "取り消しました（英語表現ノートの未清書メモから外しました）",
+  elsewhere: "取り消しました。※清書ずみ、または別の端末で入れたものは英語表現ノート側で削除してください"
+};
+function toast(msg){
+  let el = document.getElementById("toast");
+  if (!el){ el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 3200);
+}
+function mvRefresh(){
+  document.querySelectorAll(".mv").forEach(b => {
+    const on = !!moved[mvKey(b)];
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.innerHTML = on ? `<span aria-hidden="true">✓</span>英語表現ノートへ移動ずみ（押すと取り消し）` : `<span aria-hidden="true">📝</span>この表現を英語表現ノートへ移動する`;
+  });
+}
+function toggleMove(b){
+  const ja = b.dataset.ja, k = mvKey(b), bk = (D.no || D.lesson) + "|" + k;
+  let list = pnPending(), res;
+  if (moved[k]) {
+    const n = list.length;
+    list = list.filter(p => p.bizKey !== bk);
+    res = list.length < n ? "removed" : "elsewhere";
+    if (res === "removed") pnSetPending(list);
+    delete moved[k];
+  } else {
+    const dup = list.some(p => p.bizKey === bk || normJa(p.ja) === normJa(ja));
+    if (!dup) {
+      const id = Math.max(Date.now(), ...list.map(p => (+p.id || 0) + 1));
+      list.unshift({ id, ja, en_mine: k, mode: "pair", en_rough: null, savedAt: new Date().toISOString(),
+        src: "note", srcRef: "Bizmate予習/" + (D.no || D.lesson) + " " + b.dataset.kind, keepJa: true, bizKey: bk });
+      pnSetPending(list);
+    }
+    res = dup ? "already" : hasSync() ? "added" : "local";
+    moved[k] = Date.now();
+  }
+  store.set("moved", moved);
+  mvRefresh();
+  toast(MV_MSG[res]);
+}
+/* 英単語ノートへ移動（D.move のときだけ・VOCABULARY の語）
+   英単語ノート（vocab-notes）も同じ github.io なので、押すと未清書メモ（vocabNote_pending）に
+   {word, memo:"", rough:この訳, src:"note", srcRef:"Bizmate予習/<番号> VOCABULARY", bizKey} を入れ、
+   PendingInbox で受け箱 reviewLists/{合言葉}__vocab_inbox にも送る。「清書して」で /vocab-note-add が単語カードにする（💼 Bizmate）。
+   移動したかどうかは bizprep_<lesson>vmoved {語: 時刻}（この端末だけ）。 */
+const VN_PENDING = "vocabNote_pending";
+const normW = s => String(s ?? "").replace(/[\s　]+/g, " ").trim().replace(/[。．、，!！?？…~〜.]+$/, "").toLowerCase();
+function vnPending(){ try{ const v = JSON.parse(localStorage.getItem(VN_PENDING) || "[]"); return Array.isArray(v) ? v : []; }catch(e){ return []; } }
+function vnSetPending(list){
+  try{ localStorage.setItem(VN_PENDING, JSON.stringify(list)); }catch(e){}
+  if (window.PendingInbox) window.PendingInbox.push("vocab_inbox", list);
+}
+let vmoved = store.get("vmoved", {});
+const VN_MSG = {
+  added: "英単語ノートの未清書メモに入れました（「清書して」で単語カードになります）",
+  local: "英単語ノートの未清書メモに入れました。※合言葉が未設定なので、この端末の英単語ノートにだけ入っています",
+  already: "英単語ノートの未清書メモにすでにあります",
+  removed: "取り消しました（英単語ノートの未清書メモから外しました）",
+  elsewhere: "取り消しました。※清書ずみ、または別の端末で入れたものは英単語ノート側で削除してください"
+};
+function vmvRefresh(){
+  document.querySelectorAll(".vmv").forEach(b => {
+    const on = !!vmoved[b.dataset.word.trim()];
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.innerHTML = on ? `<span aria-hidden="true">✓</span>英単語ノートへ移動ずみ（押すと取り消し）` : `<span aria-hidden="true">📕</span>この単語を英単語ノートへ移動する`;
+  });
+}
+function toggleVMove(b){
+  const w = b.dataset.word.trim(), bk = (D.no || D.lesson) + "|v|" + w;
+  let list = vnPending(), res;
+  if (vmoved[w]) {
+    const n = list.length;
+    list = list.filter(p => p.bizKey !== bk);
+    res = list.length < n ? "removed" : "elsewhere";
+    if (res === "removed") vnSetPending(list);
+    delete vmoved[w];
+  } else {
+    const dup = list.some(p => p.bizKey === bk || normW(p.word) === normW(w));
+    if (!dup) {
+      const id = Math.max(Date.now(), ...list.map(p => (+p.id || 0) + 1));
+      const item = { id, word: w, memo: "", rough: b.dataset.ja || "", savedAt: new Date().toISOString(),
+        src: "note", srcRef: "Bizmate予習/" + (D.no || D.lesson) + " " + (b.dataset.kind || "VOCABULARY"), bizKey: bk };
+      // SEEの単語（/bizmate-other-draft）: 英語の説明と教材の例文も渡す（清書のとき1つ目の語義の def・ex に使う）
+      if (b.dataset.def) item.def = b.dataset.def;
+      if (b.dataset.ex) item.ex = b.dataset.ex;
+      list.unshift(item);
+      vnSetPending(list);
+    }
+    res = dup ? "already" : hasSync() ? "added" : "local";
+    vmoved[w] = Date.now();
+  }
+  store.set("vmoved", vmoved);
+  vmvRefresh();
+  toast(VN_MSG[res]);
+}
+if (MV) {
+  mvRefresh();
+  vmvRefresh();
+  if (window.PendingInbox && document.querySelector(".vmv")) window.PendingInbox.push("vocab_inbox", vnPending());
+  // 前に押したぶんが送れていなかったときのため、開いたときにこの端末の未清書メモを受け箱へ（中身が同じなら送らない）
+  if (window.PendingInbox) window.PendingInbox.push("phrase_inbox", pnPending());
+}
+// 目次: いま読んでいるセクションを示す
+const tocLinks = [...document.querySelectorAll(".toc a")];
+if ("IntersectionObserver" in window && tocLinks.length) {
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    if (!x.isIntersecting) return;
+    tocLinks.forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + x.target.id ? "true" : "false"));
+  }), { rootMargin: "-30% 0px -60% 0px" });
+  tocLinks.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); });
+}
+// 目次が幅に収まらないときだけ横スワイプ（右端をぼかして続きを示す）。今のセクションのリンクは見える位置へ
+const toc = document.querySelector(".toc");
+const tocFit = () => toc.classList.toggle("ovf", toc.scrollWidth > toc.clientWidth + 1 && toc.scrollLeft + toc.clientWidth < toc.scrollWidth - 1);
+if (toc){ tocFit(); addEventListener("resize", tocFit); toc.addEventListener("scroll", tocFit, { passive: true });
+  new MutationObserver(() => { const a = toc.querySelector('[aria-current="true"]'); if (a && toc.scrollWidth > toc.clientWidth) toc.scrollTo({ left: a.offsetLeft - 16 }); }).observe(toc, { subtree: true, attributeFilter: ["aria-current"] }); }
+</script>
+</body>
+</html>
